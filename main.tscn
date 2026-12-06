@@ -13,3 +13,58 @@ position = Vector2(262, 273)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2]
 position = Vector2(270, 480)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=920940349]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1810557427]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 40
+
+[node name="DeathScreen" type="Panel" parent="UI" unique_id=141456124]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameOverLabel" type="Label" parent="UI/DeathScreen" unique_id=130553314]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 299.0
+offset_right = 464.0
+offset_bottom = 379.0
+theme_override_font_sizes/font_size = 52
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="UI/DeathScreen" unique_id=29760891]
+layout_mode = 0
+offset_left = -21.0
+offset_top = 536.0
+offset_right = 379.0
+offset_bottom = 596.0
+theme_override_font_sizes/font_size = 32
+text = "Final score:"
+horizontal_alignment = 1
+
+[node name="MenuButton" type="Button" parent="UI/DeathScreen" unique_id=1659121145]
+layout_mode = 1
+offset_left = 299.0
+offset_top = 637.0
+offset_right = 444.0
+offset_bottom = 707.0
+theme_override_font_sizes/font_size = 32
+text = "MENU"
+
+[node name="RestartButton" type="Button" parent="UI/DeathScreen" unique_id=1757957916]
+layout_mode = 1
+offset_left = 76.0
+offset_top = 617.0
+offset_right = 218.0
+offset_bottom = 687.0
+theme_override_font_sizes/font_size = 32
+text = "RESTART"

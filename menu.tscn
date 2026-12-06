@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bg0qinsu77ou5"]
+
+[ext_resource type="Script" uid="uid://cv7bl8loclyy6" path="res://menu.gd" id="1_script"]
+
+[node name="Menu" type="Control" unique_id=1081485631]
+layout_mode = 3
+anchors_preset = 0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1384061524]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.18431373)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1951733980]
+layout_mode = 1
+offset_left = 114.0
+offset_top = 348.0
+offset_right = 417.0
+offset_bottom = 433.0
+theme_override_font_sizes/font_size = 56
+text = "FNAF-JUMP"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="." unique_id=696620396]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 572.0
+offset_right = 404.0
+offset_bottom = 652.0
+theme_override_font_sizes/font_size = 36
+text = "press to start"
