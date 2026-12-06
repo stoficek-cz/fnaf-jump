@@ -1,16 +1,29 @@
-[gd_scene format=3 uid="uid://platform_tscn_001"]
+[gd_scene format=3 uid="uid://cxujijlo57077"]
 
-[sub_resource type="RectangleShape2D" id="Platform_CollisionShape2D_RectangleShape2D_0"]
-size = Vector2(110, 20)
+[ext_resource type="Script" uid="uid://co48t3mhh3w5" path="res://platform.gd" id="1_platform"]
 
-[node name="Platform" type="StaticBody2D" unique_id="uid_platform_root"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(100, 20)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id="uid_color_rect"]
-position = Vector2(-55, -10)
-size = Vector2(110, 20)
-color = Color(0.392, 0.784, 0, 1)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detector"]
+size = Vector2(100, 12)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id="uid_collision_rect"]
-position = Vector2(0, 0)
-shape = SubResource("Platform_CollisionShape2D_RectangleShape2D_0")
+[node name="Platform" type="StaticBody2D" unique_id=857777135]
+script = ExtResource("1_platform")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=2062136881]
+offset_left = -50.0
+offset_top = -10.0
+offset_right = 50.0
+offset_bottom = 10.0
+color = Color(0.2, 0.8, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2042488978]
+shape = SubResource("RectangleShape2D_body")
 one_way_collision = true
+
+[node name="TopDetector" type="Area2D" parent="." unique_id=1966536375]
+
+[node name="DetectorShape" type="CollisionShape2D" parent="TopDetector" unique_id=1233592616]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_detector")
