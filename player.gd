@@ -111,8 +111,15 @@ func _physics_process(delta: float) -> void:
 	# 3. Pohyb a kolize
 	move_and_slide()
 
-	# 4. Odraz od plošiny (vypne nezranitelnost z pružiny)
+	# 4. Odraz od plošiny (vypne nezranitelnost z pružiny a aktivuje speciální plošiny)
 	if is_on_floor():
+		for i in range(get_slide_collision_count()):
+			var col := get_slide_collision(i)
+			var collider := col.get_collider()
+			if collider and collider.has_method("on_player_landed"):
+				collider.on_player_landed(self)
+				break
+
 		is_invincible = false
 		velocity.y = JUMP_VELOCITY
 		squash_stretch()

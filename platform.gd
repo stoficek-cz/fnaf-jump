@@ -13,8 +13,21 @@ var is_fading := false
 @onready var top_detector: Area2D = $TopDetector
 
 func _ready() -> void:
-	top_detector.body_entered.connect(_on_top_detector_body_entered)
 	setup_appearance()
+	# Hnědá rozbitná plošina nemá pevnou kolizi (hráč skrz ni propadne, když praskne)
+	if type == PlatformType.BREAKABLE:
+		collision.disabled = true
+		top_detector.body_entered.connect(_on_breakable_touched)
+
+func _on_breakable_touched(body: Node2D) -> void:
+	if body.is_in_group("player") and body.velocity.y > 0.0 and not is_broken:
+		is_broken = true
+
+# Tuto funkci zavolá přímo hráč v momentě, kdy se nohama dotkne plošiny shora
+func on_player_landed(_player: Node2D) -> void:
+	if type == PlatformType.DISAPPEARING and not is_fading:
+		is_fading = true
+		collision.set_deferred("disabled", true)
 
 func setup_appearance() -> void:
 	var sprite := get_node_or_null("Sprite2D")
@@ -92,6 +105,9 @@ func _physics_process(delta: float) -> void:
 
 	if is_broken:
 		position.y += 450.0 * delta
+		rotation += 2.5 * delta
+		if position.y > 2000.0:
+			queue_free()
 
 	if is_fading:
 		modulate.a -= delta * 2.8
@@ -108,5 +124,7 @@ func _on_top_detector_body_entered(body: Node2D) -> void:
 			is_fading = true
 			collision.set_deferred("disabled", true)
 			body.boost_jump(body.JUMP_VELOCITY)
-	elif type == PlatformType.BREAKABLE and body.velocity.y > 0.0:
-		is_broken = true
+	elif type == PlatformType.BREAKABLE and not is_broken:
+		if body.global_position.y < global_position.y - 8.0:
+			is_broken = true
+			collision.set_deferred("disabled", true)
