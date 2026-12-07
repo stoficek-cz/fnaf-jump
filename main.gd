@@ -1,5 +1,9 @@
 extends Node2D
 
+var bg_rect: ColorRect
+var bg_stars: Array[ColorRect] = []
+var bg_layer: Node2D
+
 const SPRING_SCENE = preload("res://spring.tscn")
 const PLATFORM_SCENE = preload("res://platform.tscn")
 const TOKEN_SCENE = preload("res://faz_token.tscn")
@@ -8,7 +12,6 @@ const GAME_WIDTH = 540.0
 
 var start_y := 400.0
 var score := 0
-var total_tokens := 0
 var is_game_over := false
 var last_was_breakable := false
 
@@ -31,13 +34,29 @@ func _ready() -> void:
 	score = 0
 	is_game_over = false
 	highest_y = player.position.y
-
-	load_tokens()
-	tokens_label.text = "Tokens: " + str(total_tokens)
+	tokens_label.text = "Tokens: " + str(GameData.total_tokens)
 
 	death_screen.visible = false
 	restart_button.pressed.connect(_on_restart_button_pressed)
 	menu_button.pressed.connect(_on_menu_button_pressed)
+
+# Background layer
+	bg_layer = Node2D.new()
+	bg_layer.z_index = -100
+	add_child(bg_layer)
+
+	bg_rect = ColorRect.new()
+	bg_rect.size = Vector2(540, 960)
+	bg_rect.color = Color(0.36, 0.72, 0.78, 1.0)
+	bg_layer.add_child(bg_rect)
+	bg_stars.clear()
+	for i in range(35):
+		var star := ColorRect.new()
+		star.size = Vector2(6, 6)
+		star.color = Color(1.0, 1.0, 1.0, 0.9)
+		star.position = Vector2(randf_range(0, 540), randf_range(0, 960))
+		bg_layer.add_child(star)
+		bg_stars.append(star)
 
 	spawn_platform(Vector2(GAME_WIDTH / 2.0, 600.0))
 
@@ -49,20 +68,8 @@ func _ready() -> void:
 func get_difficulty() -> float:
 	return clamp(float(score) / 1500.0, 0.0, 1.0)
 
-func load_tokens() -> void:
-	var config := ConfigFile.new()
-	if config.load("user://save.cfg") == OK:
-		total_tokens = config.get_value("player", "tokens", 0)
-
-func save_tokens() -> void:
-	var config := ConfigFile.new()
-	config.set_value("player", "tokens", total_tokens)
-	config.save("user://save.cfg")
-
-func add_token() -> void:
-	total_tokens += 1
-	tokens_label.text = "Tokens: " + str(total_tokens)
-	save_tokens()
+func update_tokens_ui() -> void:
+	tokens_label.text = "Tokens: " + str(GameData.total_tokens)
 
 func trigger_game_over() -> void:
 	if is_game_over:
@@ -74,6 +81,7 @@ func trigger_game_over() -> void:
 	death_screen.visible = true
 
 func _process(_delta: float) -> void:
+	bg_layer.global_position.y = camera.global_position.y - 480.0
 	if is_game_over:
 		return
 
@@ -152,3 +160,20 @@ func spawn_platform(pos: Vector2) -> void:
 		var token := TOKEN_SCENE.instantiate()
 		token.position = pos + Vector2(0.0, -45.0)
 		platforms_container.add_child(token)
+
+	# Update background color
+	var target_color: Color
+	if score < 400:
+		target_color = Color(0.36, 0.72, 0.78, 1.0)
+	elif score < 1000:
+		target_color = Color(0.14, 0.42, 0.36, 1.0)
+	else:
+		target_color = Color(0.12, 0.08, 0.24, 1.0)
+	bg_rect.color = bg_rect.color.lerp(target_color, 0.05)
+
+	# Update star opacity
+	var target_alpha: float = 0.85 if score < 700 else 1.0
+	for i in range(bg_stars.size()):
+		var star := bg_stars[i]
+		var blink := sin(Time.get_ticks_msec() * 0.003 + i) * 0.25 + 0.75
+		star.color = star.color.lerp(Color(1.0, 1.0, 0.95, target_alpha * blink), 0.15)

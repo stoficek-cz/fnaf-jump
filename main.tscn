@@ -24,12 +24,12 @@ offset_bottom = 80.0
 theme_override_font_sizes/font_size = 40
 
 [node name="TokensLabel" type="Label" parent="UI" unique_id=1810557428]
-offset_left = 320.0
-offset_top = 20.0
-offset_right = 520.0
-offset_bottom = 80.0
+offset_left = 308.0
+offset_top = 18.0
+offset_right = 516.0
+offset_bottom = 63.0
 theme_override_font_sizes/font_size = 32
-text = "Tokens: 0"
+text = "FAZ-tokens: 0"
 horizontal_alignment = 2
 
 [node name="DeathScreen" type="Panel" parent="UI" unique_id=141456124]
