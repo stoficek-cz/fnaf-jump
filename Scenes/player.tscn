@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dx52cx3qagf3t"]
 
-[ext_resource type="Texture2D" uid="uid://dotdmo8aeliwq" path="res://Assets/icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://buytinf1wjefm" path="res://Scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://d300nql4j8vmw" path="res://Assets/characters-fnaf.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7h52f"]
 size = Vector2(40, 42)
@@ -9,8 +9,12 @@ size = Vector2(40, 42)
 [node name="Player" type="CharacterBody2D" unique_id=750578274]
 script = ExtResource("1_onrkg")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1549909661]
-texture = ExtResource("1_4flbx")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451749635]
 shape = SubResource("RectangleShape2D_7h52f")
+
+[node name="PostavyFnaf" type="Sprite2D" parent="." unique_id=2039390268]
+position = Vector2(0, -19)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_cvnsp")
+region_enabled = true
+region_rect = Rect2(86.81978, 76.9171, 89.99852, 166.35568)

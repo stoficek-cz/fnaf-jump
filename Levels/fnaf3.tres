@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LevelTheme" format=3 uid="uid://b3u3hv0st5f6e"]
+
+[ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_l5n8r"]
+
+[resource]
+script = ExtResource("1_l5n8r")
+level_name = "FNaF 3"
+bg_color = Color(0, 0.19091171, 0.17707592, 1)
+metadata/_custom_type_script = "uid://dg68mh8kowoo3"

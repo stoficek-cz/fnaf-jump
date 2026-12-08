@@ -1,20 +1,23 @@
 extends Node2D
 
-var bg_rect: ColorRect
-var bg_stars: Array[ColorRect] = []
-var bg_layer: Node2D
+@export var levels: Array[LevelTheme] = []
 
 const SPRING_SCENE = preload("res://Scenes/spring.tscn")
 const PLATFORM_SCENE = preload("res://Scenes/platform.tscn")
 const TOKEN_SCENE = preload("res://Scenes/faz_token.tscn")
 const ENEMY_SCENE = preload("res://Scenes/enemy.tscn")
 const GAME_WIDTH = 540.0
+const LEVEL_STEP_SCORE := 1500
 
+var current_level: LevelTheme
+var level_banner: Label
 var start_y := 400.0
 var score := 0
 var is_game_over := false
 var last_was_breakable := false
-
+var active_zones: Array[Dictionary] = []
+var last_zone_index: int = -1
+var last_zone_theme: LevelTheme
 var highest_y := 400.0
 var last_platform_y := 600.0
 
@@ -40,23 +43,12 @@ func _ready() -> void:
 	restart_button.pressed.connect(_on_restart_button_pressed)
 	menu_button.pressed.connect(_on_menu_button_pressed)
 
-# Background layer
-	bg_layer = Node2D.new()
-	bg_layer.z_index = -100
-	add_child(bg_layer)
+	_create_level_banner()
 
-	bg_rect = ColorRect.new()
-	bg_rect.size = Vector2(540, 960)
-	bg_rect.color = Color(0.36, 0.72, 0.78, 1.0)
-	bg_layer.add_child(bg_rect)
-	bg_stars.clear()
-	for i in range(35):
-		var star := ColorRect.new()
-		star.size = Vector2(6, 6)
-		star.color = Color(1.0, 1.0, 1.0, 0.9)
-		star.position = Vector2(randf_range(0, 540), randf_range(0, 960))
-		bg_layer.add_child(star)
-		bg_stars.append(star)
+	var start_zone := _get_or_create_zone(0)
+	if not start_zone.is_empty():
+		current_level = start_zone["theme"]
+		_show_level_banner(current_level.level_name)
 
 	spawn_platform(Vector2(GAME_WIDTH / 2.0, 600.0))
 
@@ -81,9 +73,23 @@ func trigger_game_over() -> void:
 	death_screen.visible = true
 
 func _process(_delta: float) -> void:
-	bg_layer.global_position.y = camera.global_position.y - 480.0
 	if is_game_over:
 		return
+
+	var player_zone_idx := _get_zone_index_at_y(player.position.y)
+	if player_zone_idx > last_zone_index:
+		last_zone_index = player_zone_idx
+		var z := _get_or_create_zone(player_zone_idx)
+		if not z.is_empty():
+			current_level = z["theme"]
+			_show_level_banner(current_level.level_name)
+
+	for i in range(active_zones.size() - 1, -1, -1):
+		var z := active_zones[i]
+		var rect: ColorRect = z["node"]
+		if rect.position.y > camera.position.y + 1000.0:
+			rect.queue_free()
+			active_zones.remove_at(i)
 
 	if player.position.y < highest_y:
 		highest_y = player.position.y
@@ -98,11 +104,6 @@ func _process(_delta: float) -> void:
 		last_platform_y -= randf_range(min_gap, max_gap)
 		var random_x := randf_range(65.0, GAME_WIDTH - 65.0)
 		spawn_platform(Vector2(random_x, last_platform_y))
-
-		if score > 50 and randf() < lerp(0.06, 0.14, diff):
-			var flyer := ENEMY_SCENE.instantiate()
-			flyer.position = Vector2(randf_range(60.0, GAME_WIDTH - 60.0), last_platform_y - 50.0)
-			platforms_container.add_child(flyer)
 
 	for child in platforms_container.get_children():
 		if child.position.y > camera.position.y + 600.0:
@@ -143,7 +144,11 @@ func spawn_platform(pos: Vector2) -> void:
 				platform.type = platform.PlatformType.NORMAL
 				last_was_breakable = false
 
+	var zone := _get_or_create_zone(_get_zone_index_at_y(pos.y))
+	var platform_theme: LevelTheme = zone.get("theme", current_level)
+
 	platforms_container.add_child(platform)
+	platform.apply_level(platform_theme)
 
 	if pos.y < 550.0 and (platform.type == platform.PlatformType.NORMAL or platform.type == platform.PlatformType.MOVING):
 		if randf() < 0.15:
@@ -152,28 +157,73 @@ func spawn_platform(pos: Vector2) -> void:
 			platform.add_child(spring)
 		elif score > 30 and randf() < lerp(0.08, 0.20, diff):
 			var walker := ENEMY_SCENE.instantiate()
-			walker.is_platform_walker = true
 			walker.position = Vector2(randf_range(-25.0, 25.0), -28.0)
 			platform.add_child(walker)
+			walker.apply_level(platform_theme)
 
 	if pos.y < 450.0 and randf() < 0.25:
 		var token := TOKEN_SCENE.instantiate()
 		token.position = pos + Vector2(0.0, -45.0)
 		platforms_container.add_child(token)
 
-	# Update background color
-	var target_color: Color
-	if score < 400:
-		target_color = Color(0.36, 0.72, 0.78, 1.0)
-	elif score < 1000:
-		target_color = Color(0.14, 0.42, 0.36, 1.0)
-	else:
-		target_color = Color(0.12, 0.08, 0.24, 1.0)
-	bg_rect.color = bg_rect.color.lerp(target_color, 0.05)
+func _get_score_at_y(world_y: float) -> int:
+	return int(maxf(0.0, (start_y - world_y) / 10.0))
 
-	# Update star opacity
-	var target_alpha: float = 0.85 if score < 700 else 1.0
-	for i in range(bg_stars.size()):
-		var star := bg_stars[i]
-		var blink := sin(Time.get_ticks_msec() * 0.003 + i) * 0.25 + 0.75
-		star.color = star.color.lerp(Color(1.0, 1.0, 0.95, target_alpha * blink), 0.15)
+func _get_zone_index_at_y(world_y: float) -> int:
+	return int(_get_score_at_y(world_y) / float(LEVEL_STEP_SCORE))
+
+func _get_or_create_zone(zone_idx: int) -> Dictionary:
+	for z in active_zones:
+		if z["index"] == zone_idx:
+			return z
+
+	if levels.is_empty():
+		return {}
+
+	var chosen_theme: LevelTheme = levels[0]
+	if levels.size() > 1:
+		chosen_theme = levels.pick_random()
+		while chosen_theme == last_zone_theme:
+			chosen_theme = levels.pick_random()
+	last_zone_theme = chosen_theme
+
+	var start_score := zone_idx * LEVEL_STEP_SCORE
+	var end_score := (zone_idx + 1) * LEVEL_STEP_SCORE
+
+	var bottom_y := start_y - (start_score * 10.0)
+	var top_y := start_y - (end_score * 10.0)
+	if zone_idx == 0:
+		bottom_y += 600.0
+
+	var rect := ColorRect.new()
+	rect.position = Vector2(0.0, top_y)
+	rect.size = Vector2(GAME_WIDTH, bottom_y - top_y)
+	rect.color = chosen_theme.bg_color
+	rect.z_index = -100
+	add_child(rect)
+
+	var zone_data := {
+		"index": zone_idx,
+		"theme": chosen_theme,
+		"node": rect
+	}
+	active_zones.append(zone_data)
+	return zone_data
+
+func _create_level_banner() -> void:
+	level_banner = Label.new()
+	level_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	level_banner.position = Vector2(20, 95)
+	level_banner.size = Vector2(500, 50)
+	level_banner.add_theme_font_size_override("font_size", 26)
+	level_banner.add_theme_color_override("font_outline_color", Color.BLACK)
+	level_banner.add_theme_constant_override("outline_size", 6)
+	level_banner.modulate.a = 0.0
+	$UI.add_child(level_banner)
+
+func _show_level_banner(text_to_show: String) -> void:
+	level_banner.text = text_to_show
+	level_banner.modulate.a = 1.0
+	var tween := create_tween()
+	tween.tween_interval(2.2)
+	tween.tween_property(level_banner, "modulate:a", 0.0, 0.8)

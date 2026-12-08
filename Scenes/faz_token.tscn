@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b14qgwcwiabgl"]
 
 [ext_resource type="Script" uid="uid://dcft4vlo8dn01" path="res://Scripts/faz_token.gd" id="1_token"]
+[ext_resource type="Texture2D" uid="uid://qrmftdpo4bkc" path="res://Assets/faztoken.png" id="2_xra0a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_token"]
 radius = 12.0
@@ -8,12 +9,9 @@ radius = 12.0
 [node name="FazToken" type="Area2D" unique_id=1374233997]
 script = ExtResource("1_token")
 
-[node name="Visual" type="ColorRect" parent="." unique_id=1176782208]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-color = Color(1, 0.75, 0.1, 1)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=871222794]
 shape = SubResource("CircleShape2D_token")
+
+[node name="Faztoken" type="Sprite2D" parent="." unique_id=78191548]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_xra0a")

@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://ckandb3xfqjww"]
 
 [ext_resource type="PackedScene" uid="uid://dx52cx3qagf3t" path="res://Scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="2_kry3j"]
+[ext_resource type="Resource" uid="uid://deneyeakeh1lp" path="res://Levels/fnaf1.tres" id="3_21xkr"]
+[ext_resource type="Resource" uid="uid://ckibsgk2p0wdj" path="res://Levels/fnaf2.tres" id="4_6bp64"]
+[ext_resource type="Resource" uid="uid://b3u3hv0st5f6e" path="res://Levels/fnaf3.tres" id="5_ynf5e"]
+[ext_resource type="Resource" uid="uid://cmdshfmda66u3" path="res://Levels/fnaf4.tres" id="6_hptm8"]
+[ext_resource type="Resource" uid="uid://coasikl077e84" path="res://Levels/fnaf5.tres" id="7_d1ilt"]
+[ext_resource type="Resource" uid="uid://dqk3r8mvpd6pf" path="res://Levels/fnaf6.tres" id="8_6iyac"]
 [ext_resource type="Script" uid="uid://c5is4hpe2qokc" path="res://Scripts/main.gd" id="main_script"]
 
 [node name="Main" type="Node2D" unique_id=1515447185]
 script = ExtResource("main_script")
+levels = Array[ExtResource("2_kry3j")]([ExtResource("3_21xkr"), ExtResource("4_6bp64"), ExtResource("5_ynf5e"), ExtResource("6_hptm8"), ExtResource("7_d1ilt"), ExtResource("8_6iyac")])
 
 [node name="Platforms" type="Node2D" parent="." unique_id=362285803]
 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LevelTheme" format=3 uid="uid://ckibsgk2p0wdj"]
+
+[ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_lbelg"]
+
+[resource]
+script = ExtResource("1_lbelg")
+level_name = "FNaF 2"
+bg_color = Color(0.066357985, 0, 0.50981057, 1)
+color_normal = Color(2.8878452e-07, 0.41975725, 0.26993152, 1)
+color_moving = Color(0.58970004, 0.014770173, 1, 1)
+color_disappearing = Color(0.13591725, 0.08654047, 6.016344e-09, 1)
+color_breakable = Color(0.39559397, 0.37143853, 0.27766037, 1)
+enemy_colors = Array[Color]([Color(0, 1, 0, 1), Color(1, 0, 0, 1), Color(0, 0, 1, 1), Color(0, 1, 1, 1), Color(1, 0, 1, 1), Color(1, 1, 0, 1)])
+metadata/_custom_type_script = "uid://dg68mh8kowoo3"

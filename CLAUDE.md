@@ -19,4 +19,3 @@
 \- Pro ukládání dat přes `ConfigFile` používej metody `load()`, `get\_value()`, `set\_value()` a `save()`.
 
 \- Nepřepisuj zbytečně celé `.tscn` scény, pokud to není nutné, a nikdy nemaž uzel `Player` z `main.tscn`.
-
