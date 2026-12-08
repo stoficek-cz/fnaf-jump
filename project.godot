@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.7")
 
 [autoload]
 
-GameData="*res://game_data.gd"
+GameData="*res://Scripts/game_data.gd"
 
 [display]
 

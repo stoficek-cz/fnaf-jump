@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b14qgwcwiabgl"]
 
-[ext_resource type="Script" uid="uid://dcft4vlo8dn01" path="res://faz_token.gd" id="1_token"]
+[ext_resource type="Script" uid="uid://dcft4vlo8dn01" path="res://Scripts/faz_token.gd" id="1_token"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_token"]
 radius = 12.0

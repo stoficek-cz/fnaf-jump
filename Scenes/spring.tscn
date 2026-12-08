@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b8odl3s1ig3gv"]
 
-[ext_resource type="Script" uid="uid://4jsrn3xgypxu" path="res://spring.gd" id="1_spring"]
+[ext_resource type="Script" uid="uid://4jsrn3xgypxu" path="res://Scripts/spring.gd" id="1_spring"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spring"]
 size = Vector2(54, 12)

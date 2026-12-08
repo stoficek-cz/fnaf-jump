@@ -4,10 +4,10 @@ var bg_rect: ColorRect
 var bg_stars: Array[ColorRect] = []
 var bg_layer: Node2D
 
-const SPRING_SCENE = preload("res://spring.tscn")
-const PLATFORM_SCENE = preload("res://platform.tscn")
-const TOKEN_SCENE = preload("res://faz_token.tscn")
-const ENEMY_SCENE = preload("res://enemy.tscn")
+const SPRING_SCENE = preload("res://Scenes/spring.tscn")
+const PLATFORM_SCENE = preload("res://Scenes/platform.tscn")
+const TOKEN_SCENE = preload("res://Scenes/faz_token.tscn")
+const ENEMY_SCENE = preload("res://Scenes/enemy.tscn")
 const GAME_WIDTH = 540.0
 
 var start_y := 400.0
@@ -115,7 +115,7 @@ func _on_restart_button_pressed() -> void:
 	get_tree().reload_current_scene()
 
 func _on_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
 
 func spawn_platform(pos: Vector2) -> void:
 	var platform := PLATFORM_SCENE.instantiate()

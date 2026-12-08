@@ -11,7 +11,7 @@ func _ready() -> void:
 	if play_btn == null:
 		play_btn = find_child("PlayButton", true, false) as Button
 	if play_btn != null:
-		play_btn.pressed.connect(func(): get_tree().change_scene_to_file("res://main.tscn"))
+		play_btn.pressed.connect(func(): get_tree().change_scene_to_file("res://Scenes/main.tscn"))
 
 	# Zobrazení Faz-Tokenů v horním rohu
 	tokens_label = Label.new()
