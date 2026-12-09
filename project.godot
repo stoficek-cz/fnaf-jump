@@ -17,11 +17,16 @@ config/features=PackedStringArray("4.7")
 [autoload]
 
 GameData="*res://Scripts/game_data.gd"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 
 window/size/viewport_width=540
 window/size/viewport_height=960
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [rendering]
 

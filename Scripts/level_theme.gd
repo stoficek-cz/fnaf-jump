@@ -4,6 +4,11 @@ extends Resource
 @export var level_name: String = "FNaF 1"
 @export var bg_color: Color = Color(0.18, 0.14, 0.22, 1.0)
 @export var bg_texture: Texture2D
+@export var bg_start_texture: Texture2D
+@export var bg_middle_texture: Texture2D
+@export var bg_end_texture: Texture2D
+@export var bg_middle_tile_width: float = 270.0
+@export var bg_middle_scale: float = 0.45
 
 @export_group("Platforms (Colors - temporary)")
 @export var color_normal: Color = Color(0.55, 0.25, 0.15, 1.0)

@@ -36,3 +36,114 @@ offset_right = 404.0
 offset_bottom = 652.0
 theme_override_font_sizes/font_size = 36
 text = "press to start"
+
+[node name="TokensLabel" type="Label" parent="." unique_id=595903628]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 240.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "Faz-Tokens: 0"
+
+[node name="ShopButton" type="Button" parent="." unique_id=291873674]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 170.0
+offset_bottom = 104.0
+text = "Obchod"
+
+[node name="ShopPanel" type="PanelContainer" parent="." unique_id=1538650214]
+visible = false
+layout_mode = 0
+offset_left = 90.0
+offset_top = 300.0
+offset_right = 450.0
+offset_bottom = 660.0
+
+[node name="MarginContainer" type="MarginContainer" parent="ShopPanel" unique_id=1029480185]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopPanel/MarginContainer" unique_id=794565650]
+layout_mode = 2
+
+[node name="ShopTitleLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=634138237]
+layout_mode = 2
+text = "OBCHOD SE SKINY"
+
+[node name="ShopTokensLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1843615268]
+layout_mode = 2
+text = "Faz-Tokens: 0"
+
+[node name="FreddyRow" type="HBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1750889469]
+layout_mode = 2
+
+[node name="Preview" type="ColorRect" parent="ShopPanel/MarginContainer/VBoxContainer/FreddyRow" unique_id=575367170]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+color = Color(0.55, 0.33, 0.12, 1)
+
+[node name="NameLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer/FreddyRow" unique_id=1126422198]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Freddy"
+
+[node name="FreddyBtn" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer/FreddyRow" unique_id=1409386792]
+layout_mode = 2
+text = "Vybrat"
+
+[node name="BonnieRow" type="HBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=199846960]
+layout_mode = 2
+
+[node name="Preview" type="ColorRect" parent="ShopPanel/MarginContainer/VBoxContainer/BonnieRow" unique_id=1942297990]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+color = Color(0.35, 0.35, 0.75, 1)
+
+[node name="NameLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer/BonnieRow" unique_id=1975394284]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Bonnie"
+
+[node name="BonnieBtn" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer/BonnieRow" unique_id=208554237]
+layout_mode = 2
+text = "Koupit (100)"
+
+[node name="ChicaRow" type="HBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1549267003]
+layout_mode = 2
+
+[node name="Preview" type="ColorRect" parent="ShopPanel/MarginContainer/VBoxContainer/ChicaRow" unique_id=1218570123]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+color = Color(0.95, 0.85, 0.2, 1)
+
+[node name="NameLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer/ChicaRow" unique_id=1212682018]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Chica"
+
+[node name="ChicaBtn" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer/ChicaRow" unique_id=1269812468]
+layout_mode = 2
+text = "Koupit (150)"
+
+[node name="FoxyRow" type="HBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1309415890]
+layout_mode = 2
+
+[node name="Preview" type="ColorRect" parent="ShopPanel/MarginContainer/VBoxContainer/FoxyRow" unique_id=1542417009]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+color = Color(0.8, 0.2, 0.15, 1)
+
+[node name="NameLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer/FoxyRow" unique_id=363650342]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Foxy"
+
+[node name="FoxyBtn" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer/FoxyRow" unique_id=1854513864]
+layout_mode = 2
+text = "Koupit (200)"
+
+[node name="CloseShopButton" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1690784175]
+layout_mode = 2
+text = "Zavřít"

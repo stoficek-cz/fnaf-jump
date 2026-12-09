@@ -1,11 +1,16 @@
 [gd_resource type="Resource" script_class="LevelTheme" format=3 uid="uid://ckibsgk2p0wdj"]
 
 [ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_lbelg"]
+[ext_resource type="Texture2D" uid="uid://phksob8l4tdt" path="res://Assets/fnaf2assets/bg_fnaf2_end.png" id="1_wigtj"]
+[ext_resource type="Texture2D" uid="uid://chwi1bvnfs2te" path="res://Assets/fnaf2assets/bg_fnaf2_middle.png" id="2_rwkc5"]
+[ext_resource type="Texture2D" uid="uid://bue7h2cm5lf6x" path="res://Assets/fnaf2assets/bg_fnaf2_start.png" id="3_bw5fu"]
 
 [resource]
 script = ExtResource("1_lbelg")
 level_name = "FNaF 2"
-bg_color = Color(0.066357985, 0, 0.50981057, 1)
+bg_start_texture = ExtResource("3_bw5fu")
+bg_middle_texture = ExtResource("2_rwkc5")
+bg_end_texture = ExtResource("1_wigtj")
 color_normal = Color(2.8878452e-07, 0.41975725, 0.26993152, 1)
 color_moving = Color(0.58970004, 0.014770173, 1, 1)
 color_disappearing = Color(0.13591725, 0.08654047, 6.016344e-09, 1)
