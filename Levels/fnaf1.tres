@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="LevelTheme" format=3 uid="uid://deneyeakeh1lp"]
 
-[ext_resource type="Texture2D" uid="uid://jl1m2dcdgo3j" path="res://Assets/fnaf1assets/bg_fnaf1_end.png" id="1_fepfd"]
+[ext_resource type="Texture2D" uid="uid://bvm21mf7bjy2u" path="res://Assets/fnaf1assets/bg_fnaf1_end.png" id="1_fepfd"]
 [ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_t64ra"]
-[ext_resource type="Texture2D" uid="uid://blhib44hw12og" path="res://Assets/fnaf1assets/bg_fnaf1_middle.png" id="2_gd8sa"]
-[ext_resource type="Texture2D" uid="uid://bij2xxm0oydc3" path="res://Assets/fnaf1assets/bg_fnaf1_start.png" id="3_1a6ct"]
+[ext_resource type="Texture2D" uid="uid://j6cjwyt4vq5w" path="res://Assets/fnaf1assets/bg_fnaf1_middle.png" id="2_gd8sa"]
+[ext_resource type="Texture2D" uid="uid://6pn4k3yr6uso" path="res://Assets/fnaf1assets/bg_fnaf1_start.png" id="3_1a6ct"]
 
 [resource]
 script = ExtResource("1_t64ra")

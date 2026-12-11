@@ -7,6 +7,7 @@ const PLATFORM_SCENE = preload("res://Scenes/platform.tscn")
 const TOKEN_SCENE = preload("res://Scenes/faz_token.tscn")
 const ENEMY_SCENE = preload("res://Scenes/enemy.tscn")
 const GAME_WIDTH = 540.0
+const GAME_HEIGHT = 960.0
 const LEVEL_STEP_SCORE := 1500
 
 var current_level: LevelTheme
@@ -32,7 +33,7 @@ var last_platform_y := 600.0
 @onready var menu_button: Button = $UI/DeathScreen/MenuButton
 
 func _ready() -> void:
-	camera.position = Vector2(GAME_WIDTH / 2.0, 480.0)
+	camera.position = Vector2(GAME_WIDTH / 2.0, GAME_HEIGHT / 2.0)
 	start_y = player.position.y
 	score = 0
 	is_game_over = false
@@ -172,6 +173,11 @@ func _get_score_at_y(world_y: float) -> int:
 func _get_zone_index_at_y(world_y: float) -> int:
 	return int(_get_score_at_y(world_y) / float(LEVEL_STEP_SCORE))
 
+func _scaled_texture_height(tex: Texture2D) -> float:
+	if tex == null or tex.get_width() <= 0:
+		return 0.0
+	return float(tex.get_height()) * (GAME_WIDTH / float(tex.get_width()))
+
 func _get_or_create_zone(zone_idx: int) -> Dictionary:
 	for z in active_zones:
 		if z["index"] == zone_idx:
@@ -190,10 +196,13 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 	var start_score := zone_idx * LEVEL_STEP_SCORE
 	var end_score := (zone_idx + 1) * LEVEL_STEP_SCORE
 
-	var bottom_y := start_y - (start_score * 10.0)
-	var top_y := start_y - (end_score * 10.0)
+	var bottom_y := start_y - (float(start_score) * 10.0)
+	var top_y := start_y - (float(end_score) * 10.0)
 	if zone_idx == 0:
-		bottom_y += 1000.0
+		# The first zone must reach the bottom edge of the starting viewport.
+		# The old arbitrary +1000 extension pushed the start art (and its floor
+		# details) below the visible screen.
+		bottom_y = maxf(bottom_y, camera.position.y + GAME_HEIGHT / 2.0)
 
 	var zone_height := bottom_y - top_y
 
@@ -206,12 +215,55 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 
 	var has_parts: bool = chosen_theme.bg_start_texture != null or chosen_theme.bg_middle_texture != null or chosen_theme.bg_end_texture != null
 	if has_parts:
-		var end_h: float = 0.0
-		if chosen_theme.bg_end_texture != null and chosen_theme.bg_end_texture.get_width() > 0:
-			end_h = minf(zone_height, chosen_theme.bg_end_texture.get_height() * (GAME_WIDTH / float(chosen_theme.bg_end_texture.get_width())))
-		var start_h: float = 0.0
-		if chosen_theme.bg_start_texture != null and chosen_theme.bg_start_texture.get_width() > 0:
-			start_h = minf(maxf(0.0, zone_height - end_h), chosen_theme.bg_start_texture.get_height() * (GAME_WIDTH / float(chosen_theme.bg_start_texture.get_width())))
+		var end_h: float = minf(zone_height, _scaled_texture_height(chosen_theme.bg_end_texture))
+		var start_h: float = minf(maxf(0.0, zone_height - end_h), _scaled_texture_height(chosen_theme.bg_start_texture))
+		var mid_top := end_h
+		var mid_bottom := zone_height - start_h
+		var mid_h := maxf(0.0, mid_bottom - mid_top)
+
+		# Middle is added first so the start/end art can sit cleanly on top of it.
+		if mid_h > 0.0:
+			if chosen_theme.bg_middle_texture != null:
+				var mid_tex: Texture2D = chosen_theme.bg_middle_texture
+				var tex_w := float(mid_tex.get_width())
+				var tex_h := float(mid_tex.get_height())
+				if tex_w > 0.0 and tex_h > 0.0:
+					# Fit exactly one texture column across the viewport, then repeat
+					# a whole number of tiles vertically. This prevents the old
+					# duplicate side-by-side column and keeps motifs from being cut
+					# at the seams above the start art.
+					var x_scale: float = GAME_WIDTH / tex_w
+					var tile_h: float = tex_h * x_scale
+					var tile_count: int = maxi(1, roundi(mid_h / tile_h))
+					var y_scale: float = mid_h / (tex_h * float(tile_count))
+					var mid_rect := TextureRect.new()
+					mid_rect.position = Vector2(0.0, mid_top)
+					mid_rect.size = Vector2(tex_w, tex_h * float(tile_count))
+					mid_rect.scale = Vector2(x_scale, y_scale)
+					mid_rect.texture = mid_tex
+					mid_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+					mid_rect.stretch_mode = TextureRect.STRETCH_TILE
+					mid_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+					zone_node.add_child(mid_rect)
+			else:
+				var mid_color := ColorRect.new()
+				mid_color.position = Vector2(0.0, mid_top)
+				mid_color.size = Vector2(GAME_WIDTH, mid_h)
+				mid_color.color = chosen_theme.bg_color
+				zone_node.add_child(mid_color)
+
+		if start_h > 0.0:
+			var start_rect := TextureRect.new()
+			# Anchor the bottom of the start art exactly on bottom_y. Its floor
+			# details (the bed in FNaF 4, etc.) stay inside the viewport.
+			start_rect.position = Vector2(0.0, mid_bottom)
+			start_rect.size = Vector2(GAME_WIDTH, start_h)
+			start_rect.texture = chosen_theme.bg_start_texture
+			start_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			start_rect.stretch_mode = TextureRect.STRETCH_SCALE
+			start_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			zone_node.add_child(start_rect)
+
 		if end_h > 0.0:
 			var end_rect := TextureRect.new()
 			end_rect.position = Vector2(0.0, 0.0)
@@ -221,48 +273,30 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 			end_rect.stretch_mode = TextureRect.STRETCH_SCALE
 			end_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			zone_node.add_child(end_rect)
-		if start_h > 0.0:
-			var start_rect := TextureRect.new()
-			start_rect.position = Vector2(0.0, zone_height - start_h - 2.0)
-			start_rect.size = Vector2(GAME_WIDTH, start_h + 4.0)
-			start_rect.texture = chosen_theme.bg_start_texture
-			start_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			start_rect.stretch_mode = TextureRect.STRETCH_SCALE
-			start_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			zone_node.add_child(start_rect)
-		var mid_y := end_h
-		var mid_h := maxf(0.0, zone_height - end_h - start_h)
-		if mid_h > 0.0:
-			if chosen_theme.bg_middle_texture != null:
-				var mid_tex: Texture2D = chosen_theme.bg_middle_texture
-				var s: float = clampf(chosen_theme.bg_middle_scale, 0.2, 1.5)
-				# STRETCH_TILE repeats at the texture's native width, so keep the local
-				# width at one texture width to avoid a second side-by-side column.
-				var min_s: float = GAME_WIDTH / maxf(1.0, float(mid_tex.get_width()))
-				s = maxf(s, min_s)
-				var mid_rect := TextureRect.new()
-				mid_rect.position = Vector2(0.0, mid_y)
-				mid_rect.size = Vector2(GAME_WIDTH / s, mid_h / s)
-				mid_rect.scale = Vector2(s, s)
-				mid_rect.texture = mid_tex
-				mid_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				mid_rect.stretch_mode = TextureRect.STRETCH_TILE
-				mid_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-				zone_node.add_child(mid_rect)
-			else:
-				var mid_color := ColorRect.new()
-				mid_color.position = Vector2(0.0, mid_y)
-				mid_color.size = Vector2(GAME_WIDTH, mid_h)
-				mid_color.color = chosen_theme.bg_color
-				zone_node.add_child(mid_color)
 	elif chosen_theme.bg_texture != null:
-		var full_rect := TextureRect.new()
-		full_rect.position = Vector2(0.0, 0.0)
-		full_rect.size = Vector2(GAME_WIDTH, zone_height)
-		full_rect.texture = chosen_theme.bg_texture
-		full_rect.stretch_mode = TextureRect.STRETCH_TILE
-		full_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		zone_node.add_child(full_rect)
+		var full_tex: Texture2D = chosen_theme.bg_texture
+		var tex_w := float(full_tex.get_width())
+		var tex_h := float(full_tex.get_height())
+		if tex_w > 0.0 and tex_h > 0.0:
+			var x_scale: float = GAME_WIDTH / tex_w
+			var tile_h: float = tex_h * x_scale
+			var tile_count: int = maxi(1, roundi(zone_height / tile_h))
+			var y_scale: float = zone_height / (tex_h * float(tile_count))
+			var full_rect := TextureRect.new()
+			full_rect.position = Vector2(0.0, 0.0)
+			full_rect.size = Vector2(tex_w, tex_h * float(tile_count))
+			full_rect.scale = Vector2(x_scale, y_scale)
+			full_rect.texture = full_tex
+			full_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			full_rect.stretch_mode = TextureRect.STRETCH_TILE
+			full_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			zone_node.add_child(full_rect)
+		else:
+			var bg_rect := ColorRect.new()
+			bg_rect.position = Vector2(0.0, 0.0)
+			bg_rect.size = Vector2(GAME_WIDTH, zone_height)
+			bg_rect.color = chosen_theme.bg_color
+			zone_node.add_child(bg_rect)
 	else:
 		var bg_rect := ColorRect.new()
 		bg_rect.position = Vector2(0.0, 0.0)

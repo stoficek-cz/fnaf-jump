@@ -7,6 +7,8 @@ extends Resource
 @export var bg_start_texture: Texture2D
 @export var bg_middle_texture: Texture2D
 @export var bg_end_texture: Texture2D
+## Legacy tuning values kept for resource compatibility. Background zones now
+## fit exactly one middle texture column and a whole number of vertical tiles.
 @export var bg_middle_tile_width: float = 270.0
 @export var bg_middle_scale: float = 0.45
 
