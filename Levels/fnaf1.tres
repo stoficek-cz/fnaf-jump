@@ -1,9 +1,15 @@
 [gd_resource type="Resource" script_class="LevelTheme" format=3 uid="uid://deneyeakeh1lp"]
 
+[ext_resource type="Texture2D" uid="uid://jl1m2dcdgo3j" path="res://Assets/fnaf1assets/bg_fnaf1_end.png" id="1_fepfd"]
 [ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_t64ra"]
+[ext_resource type="Texture2D" uid="uid://blhib44hw12og" path="res://Assets/fnaf1assets/bg_fnaf1_middle.png" id="2_gd8sa"]
+[ext_resource type="Texture2D" uid="uid://bij2xxm0oydc3" path="res://Assets/fnaf1assets/bg_fnaf1_start.png" id="3_1a6ct"]
 
 [resource]
 script = ExtResource("1_t64ra")
+bg_start_texture = ExtResource("3_1a6ct")
+bg_middle_texture = ExtResource("2_gd8sa")
+bg_end_texture = ExtResource("1_fepfd")
 color_normal = Color(0.05914352, 0.4184847, 0.25884953, 1)
 color_moving = Color(0.19962609, 0.3972238, 0.93375665, 1)
 enemy_colors = Array[Color]([Color(0.15493721, 0.4372084, 0.4144098, 1), Color(0.6674125, 0.5928175, 0.30318478, 1), Color(0.7334659, 0.87730384, 0.8192905, 1), Color(0.4148875, 0.24964675, 0.33852345, 1)])
