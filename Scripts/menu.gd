@@ -1,11 +1,19 @@
 extends Control
 
+const SKIN_REGIONS := {
+	"freddy": Rect2(86.81978, 76.9171, 89.99852, 166.35568),
+	"bonnie": Rect2(623.0, 65.0, 96.0, 175.0),
+	"chica": Rect2(1162.0, 160.0, 100.0, 178.0),
+	"foxy": Rect2(1710.0, 285.0, 100.0, 168.0),
+}
+
 @onready var tokens_label: Label = $TokensLabel
 @onready var shop_panel: PanelContainer = $ShopPanel
 @onready var shop_tokens_label: Label = $ShopPanel/MarginContainer/VBoxContainer/ShopTokensLabel
 @onready var close_shop_button: Button = $ShopPanel/MarginContainer/VBoxContainer/CloseShopButton
 @onready var shop_button: Button = $ShopButton
 @onready var play_button: Button = $PlayButton
+@onready var character_preview: Sprite2D = $CharacterPreview
 
 var skin_buttons: Dictionary = {}
 
@@ -28,6 +36,7 @@ func _ready() -> void:
 
 	close_shop_button.pressed.connect(func() -> void:
 		shop_panel.visible = false
+		refresh_shop()
 	)
 
 	for skin_id in skin_buttons.keys():
@@ -44,6 +53,7 @@ func refresh_shop() -> void:
 	var tokens_text: String = "Faz-Tokens: " + str(GameData.total_tokens)
 	tokens_label.text = tokens_text
 	shop_tokens_label.text = tokens_text
+	_update_character_preview()
 
 	for skin_id in skin_buttons.keys():
 		var btn: Button = skin_buttons[skin_id]
@@ -57,3 +67,11 @@ func refresh_shop() -> void:
 		else:
 			btn.text = "Koupit (" + str(price) + ")"
 			btn.disabled = GameData.total_tokens < price
+
+func _update_character_preview() -> void:
+	var skin_id: String = str(GameData.selected_skin)
+	if not SKIN_REGIONS.has(skin_id):
+		skin_id = "freddy"
+	character_preview.region_enabled = true
+	character_preview.region_rect = SKIN_REGIONS[skin_id]
+	character_preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

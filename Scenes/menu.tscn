@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://bg0qinsu77ou5"]
 
 [ext_resource type="Script" uid="uid://cv7bl8loclyy6" path="res://Scripts/menu.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://ccys8xoboo8de" path="res://crt_overlay.gdshader" id="2_crt_shader"]
+[ext_resource type="Texture2D" uid="uid://d300nql4j8vmw" path="res://Assets/characters-fnaf.png" id="3_char_tex"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("2_crt_shader")
+shader_parameter/curvature = 0.08
+shader_parameter/scanline_opacity = 0.48
+shader_parameter/scanline_count = 220.0
+shader_parameter/vignette_intensity = 0.48
+shader_parameter/border_color = Color(0.025, 0.025, 0.03, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_empty"]
 
 [node name="Menu" type="Control" unique_id=1081485631]
 layout_mode = 3
@@ -9,33 +21,47 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1384061524]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1384061524]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0.18431373)
+mouse_filter = 2
+color = Color(0.07, 0.07, 0.085, 0.94)
 
 [node name="TitleLabel" type="Label" parent="." unique_id=1951733980]
 layout_mode = 1
-offset_left = 114.0
-offset_top = 348.0
-offset_right = 417.0
-offset_bottom = 433.0
+offset_left = 20.0
+offset_top = 150.0
+offset_right = 520.0
+offset_bottom = 235.0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.92, 1)
 theme_override_font_sizes/font_size = 56
-text = "FNAF-JUMP"
+text = "FNAF JUMP"
 horizontal_alignment = 1
+
+[node name="CharacterPreview" type="Sprite2D" parent="." unique_id=511002001]
+texture_filter = 1
+position = Vector2(270, 430)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("3_char_tex")
+region_enabled = true
+region_rect = Rect2(86.81978, 76.9171, 89.99852, 166.35568)
 
 [node name="PlayButton" type="Button" parent="." unique_id=696620396]
 layout_mode = 0
-offset_left = 143.0
-offset_top = 572.0
-offset_right = 404.0
-offset_bottom = 652.0
+offset_left = 120.0
+offset_top = 600.0
+offset_right = 420.0
+offset_bottom = 680.0
 theme_override_font_sizes/font_size = 36
-text = "press to start"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_empty")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_empty")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_empty")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_empty")
+text = "TAP TO PLAY"
 
 [node name="TokensLabel" type="Label" parent="." unique_id=595903628]
 layout_mode = 0
@@ -48,11 +74,11 @@ text = "Faz-Tokens: 0"
 
 [node name="ShopButton" type="Button" parent="." unique_id=291873674]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 60.0
-offset_right = 170.0
-offset_bottom = 104.0
-text = "Obchod"
+offset_left = 380.0
+offset_top = 880.0
+offset_right = 510.0
+offset_bottom = 930.0
+text = "SHOP"
 
 [node name="ShopPanel" type="PanelContainer" parent="." unique_id=1538650214]
 visible = false
@@ -147,3 +173,12 @@ text = "Koupit (200)"
 [node name="CloseShopButton" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1690784175]
 layout_mode = 2
 text = "Zavřít"
+
+[node name="CRTOverlay" type="CanvasLayer" parent="." unique_id=669126271]
+layer = 100
+
+[node name="CRTShaderRect" type="ColorRect" parent="CRTOverlay" unique_id=372305233]
+material = SubResource("ShaderMaterial_crt")
+offset_right = 540.0
+offset_bottom = 960.0
+mouse_filter = 2

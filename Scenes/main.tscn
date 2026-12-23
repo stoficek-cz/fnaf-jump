@@ -19,6 +19,30 @@ shader_parameter/scanline_count = 220.0
 shader_parameter/vignette_intensity = 0.48
 shader_parameter/border_color = Color(0.025, 0.025, 0.03, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pausebtn"]
+bg_color = Color(0.15, 0.15, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.9, 0.9, 0.9)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pausebtn_pressed"]
+bg_color = Color(0.28, 0.28, 0.32, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
 [node name="Main" type="Node2D" unique_id=1515447185]
 script = ExtResource("main_script")
 levels = Array[ExtResource("2_kry3j")]([ExtResource("3_21xkr"), ExtResource("4_6bp64"), ExtResource("5_ynf5e"), ExtResource("6_hptm8"), ExtResource("7_d1ilt"), ExtResource("8_6iyac")])
@@ -40,11 +64,24 @@ offset_right = 220.0
 offset_bottom = 80.0
 theme_override_font_sizes/font_size = 40
 
+[node name="PauseButton" type="Button" parent="UI"]
+process_mode = 3
+offset_left = 472.0
+offset_top = 16.0
+offset_right = 524.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_pausebtn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pausebtn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pausebtn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_pausebtn")
+text = "||"
+
 [node name="TokensLabel" type="Label" parent="UI" unique_id=1810557428]
 offset_left = 308.0
-offset_top = 18.0
+offset_top = 76.0
 offset_right = 516.0
-offset_bottom = 63.0
+offset_bottom = 121.0
 theme_override_font_sizes/font_size = 32
 text = "FAZ-tokens: 0"
 horizontal_alignment = 2
@@ -94,6 +131,67 @@ offset_right = 218.0
 offset_bottom = 687.0
 theme_override_font_sizes/font_size = 32
 text = "RESTART"
+
+[node name="PauseMenu" type="Control" parent="UI"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="ColorRect" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/PauseMenu/Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="UI/PauseMenu/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="UI/PauseMenu/Center/VBox"]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "CONTINUE"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="UI/PauseMenu/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/PauseMenu/Center/VBox/ButtonsRow"]
+custom_minimum_size = Vector2(150, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "RESTART"
+
+[node name="MainMenuButton" type="Button" parent="UI/PauseMenu/Center/VBox/ButtonsRow"]
+custom_minimum_size = Vector2(150, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "MAIN MENU"
 
 [node name="CRTOverlay" type="CanvasLayer" parent="." unique_id=669126270]
 layer = 100

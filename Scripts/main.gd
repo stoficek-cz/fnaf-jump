@@ -27,6 +27,11 @@ var last_platform_y := 600.0
 @onready var platforms_container: Node2D = $Platforms
 @onready var score_label: Label = $UI/ScoreLabel
 @onready var tokens_label: Label = $UI/TokensLabel
+@onready var pause_button: Button = $UI/PauseButton
+@onready var pause_menu: Control = $UI/PauseMenu
+@onready var pause_continue_button: Button = $UI/PauseMenu/Center/VBox/ContinueButton
+@onready var pause_restart_button: Button = $UI/PauseMenu/Center/VBox/ButtonsRow/RestartButton
+@onready var pause_main_menu_button: Button = $UI/PauseMenu/Center/VBox/ButtonsRow/MainMenuButton
 @onready var death_screen: Panel = $UI/DeathScreen
 @onready var final_score_label: Label = $UI/DeathScreen/FinalScoreLabel
 @onready var restart_button: Button = $UI/DeathScreen/RestartButton
@@ -41,8 +46,13 @@ func _ready() -> void:
 	tokens_label.text = "Tokens: " + str(GameData.total_tokens)
 
 	death_screen.visible = false
+	pause_menu.visible = false
 	restart_button.pressed.connect(_on_restart_button_pressed)
 	menu_button.pressed.connect(_on_menu_button_pressed)
+	pause_button.pressed.connect(_on_pause_button_pressed)
+	pause_continue_button.pressed.connect(_on_pause_continue_button_pressed)
+	pause_restart_button.pressed.connect(_on_pause_restart_button_pressed)
+	pause_main_menu_button.pressed.connect(_on_pause_main_menu_button_pressed)
 
 	_create_level_banner()
 
@@ -114,9 +124,30 @@ func _process(_delta: float) -> void:
 		trigger_game_over()
 
 func _on_restart_button_pressed() -> void:
+	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 func _on_menu_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+
+func _on_pause_button_pressed() -> void:
+	if is_game_over:
+		return
+	get_tree().paused = true
+	pause_menu.visible = true
+	pause_button.text = "||"
+
+func _on_pause_continue_button_pressed() -> void:
+	get_tree().paused = false
+	pause_menu.visible = false
+
+func _on_pause_restart_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+func _on_pause_main_menu_button_pressed() -> void:
+	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
 
 func spawn_platform(pos: Vector2) -> void:
