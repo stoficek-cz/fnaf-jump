@@ -204,10 +204,12 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 		# details) below the visible screen.
 		bottom_y = maxf(bottom_y, camera.position.y + GAME_HEIGHT / 2.0)
 
-	var zone_height := bottom_y - top_y
+	var zone_top := floorf(top_y)
+	var zone_bottom := ceilf(bottom_y)
+	var zone_height := maxf(0.0, zone_bottom - zone_top)
 
 	var zone_node := Control.new()
-	zone_node.position = Vector2(0.0, top_y)
+	zone_node.position = Vector2(0.0, zone_top)
 	zone_node.size = Vector2(GAME_WIDTH, zone_height)
 	zone_node.z_index = -100
 	zone_node.clip_contents = true
@@ -215,11 +217,12 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 
 	var has_parts: bool = chosen_theme.bg_start_texture != null or chosen_theme.bg_middle_texture != null or chosen_theme.bg_end_texture != null
 	if has_parts:
-		var end_h: float = minf(zone_height, _scaled_texture_height(chosen_theme.bg_end_texture))
-		var start_h: float = minf(maxf(0.0, zone_height - end_h), _scaled_texture_height(chosen_theme.bg_start_texture))
+		var end_h: float = floorf(minf(zone_height, _scaled_texture_height(chosen_theme.bg_end_texture)))
+		var start_h: float = floorf(minf(maxf(0.0, zone_height - end_h), _scaled_texture_height(chosen_theme.bg_start_texture)))
 		var mid_top := end_h
 		var mid_bottom := zone_height - start_h
 		var mid_h := maxf(0.0, mid_bottom - mid_top)
+		var seam_overlap := 2.0
 
 		# Middle is added first so the start/end art can sit cleanly on top of it.
 		if mid_h > 0.0:
@@ -236,9 +239,12 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 					var tile_h: float = tex_h * x_scale
 					var tile_count: int = maxi(1, roundi(mid_h / tile_h))
 					var y_scale: float = mid_h / (tex_h * float(tile_count))
+					# Overlap middle slightly into the start segment to hide subpixel seams.
+					var mid_draw_h := minf(zone_height - mid_top, mid_h + seam_overlap)
+					var mid_draw_tile_count: int = maxi(tile_count, ceili(mid_draw_h / maxf(tile_h, 0.001)))
 					var mid_rect := TextureRect.new()
-					mid_rect.position = Vector2(0.0, mid_top)
-					mid_rect.size = Vector2(tex_w, tex_h * float(tile_count))
+					mid_rect.position = Vector2(0.0, floorf(mid_top))
+					mid_rect.size = Vector2(tex_w, tex_h * float(mid_draw_tile_count))
 					mid_rect.scale = Vector2(x_scale, y_scale)
 					mid_rect.texture = mid_tex
 					mid_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -247,8 +253,8 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 					zone_node.add_child(mid_rect)
 			else:
 				var mid_color := ColorRect.new()
-				mid_color.position = Vector2(0.0, mid_top)
-				mid_color.size = Vector2(GAME_WIDTH, mid_h)
+				mid_color.position = Vector2(0.0, floorf(mid_top))
+				mid_color.size = Vector2(GAME_WIDTH, ceilf(minf(zone_height - mid_top, mid_h + seam_overlap)))
 				mid_color.color = chosen_theme.bg_color
 				zone_node.add_child(mid_color)
 
@@ -256,8 +262,12 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 			var start_rect := TextureRect.new()
 			# Anchor the bottom of the start art exactly on bottom_y. Its floor
 			# details (the bed in FNaF 4, etc.) stay inside the viewport.
-			start_rect.position = Vector2(0.0, mid_bottom)
-			start_rect.size = Vector2(GAME_WIDTH, start_h)
+			# Overlap 2px into middle to prevent a horizontal seam during camera movement.
+			var start_overlap := minf(seam_overlap, mid_h)
+			var start_y_pos := floorf(mid_bottom - start_overlap)
+			var start_draw_h := ceilf(start_h + (mid_bottom - start_y_pos))
+			start_rect.position = Vector2(0.0, start_y_pos)
+			start_rect.size = Vector2(GAME_WIDTH, start_draw_h)
 			start_rect.texture = chosen_theme.bg_start_texture
 			start_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			start_rect.stretch_mode = TextureRect.STRETCH_SCALE
@@ -267,7 +277,7 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 		if end_h > 0.0:
 			var end_rect := TextureRect.new()
 			end_rect.position = Vector2(0.0, 0.0)
-			end_rect.size = Vector2(GAME_WIDTH, end_h)
+			end_rect.size = Vector2(GAME_WIDTH, ceilf(end_h))
 			end_rect.texture = chosen_theme.bg_end_texture
 			end_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			end_rect.stretch_mode = TextureRect.STRETCH_SCALE
@@ -294,13 +304,13 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 		else:
 			var bg_rect := ColorRect.new()
 			bg_rect.position = Vector2(0.0, 0.0)
-			bg_rect.size = Vector2(GAME_WIDTH, zone_height)
+			bg_rect.size = Vector2(GAME_WIDTH, ceilf(zone_height))
 			bg_rect.color = chosen_theme.bg_color
 			zone_node.add_child(bg_rect)
 	else:
 		var bg_rect := ColorRect.new()
 		bg_rect.position = Vector2(0.0, 0.0)
-		bg_rect.size = Vector2(GAME_WIDTH, zone_height)
+		bg_rect.size = Vector2(GAME_WIDTH, ceilf(zone_height))
 		bg_rect.color = chosen_theme.bg_color
 		zone_node.add_child(bg_rect)
 
