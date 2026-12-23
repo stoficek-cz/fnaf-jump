@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var visual_fps: float = 30.0
+
 const GRAVITY := 1400.0
 const JUMP_VELOCITY := -1050.0
 const BOOST_VELOCITY := -2050.0
@@ -10,8 +12,31 @@ const DEADZONE := 15.0
 const MAX_CONTROL_DISTANCE := 180.0
 var is_invincible := false
 
+var _visual_accum: float = 0.0
+var _visual_node: Node2D = null
+var _visual_offset: Vector2 = Vector2.ZERO
+var _snapped_world_pos: Vector2 = Vector2.ZERO
+var _visual_base_scale: Vector2 = Vector2.ONE
+
 func _ready() -> void:
 	add_to_group("player")
+	_visual_node = _find_visual_node()
+	if _visual_node:
+		_visual_offset = _visual_node.position
+		_visual_base_scale = _visual_node.scale
+		_snap_visual_to_body()
+
+func _find_visual_node() -> Node2D:
+	var n := get_node_or_null("Sprite2D")
+	if n is Node2D:
+		return n
+	n = get_node_or_null("AnimatedSprite2D")
+	if n is Node2D:
+		return n
+	for child in get_children():
+		if child is Sprite2D or child is AnimatedSprite2D:
+			return child as Node2D
+	return null
 
 func _physics_process(delta: float) -> void:
 	# 1. Gravitace
@@ -44,18 +69,44 @@ func _physics_process(delta: float) -> void:
 		squash_stretch()
 
 	# Vizuální blikání během nezranitelnosti z pružiny
-	var sprite := get_node_or_null("Sprite2D")
-	if sprite:
+	if _visual_node:
 		if is_invincible:
-			sprite.modulate.a = 0.55 if int(Time.get_ticks_msec() / 70.0) % 2 == 0 else 1.0
+			_visual_node.modulate.a = 0.55 if int(Time.get_ticks_msec() / 70.0) % 2 == 0 else 1.0
 		else:
-			sprite.modulate.a = 1.0
+			_visual_node.modulate.a = 1.0
 
 	# 5. Průchod okraji obrazovky
+	var wrapped := false
 	if position.x < 0.0:
 		position.x = GAME_WIDTH
+		wrapped = true
 	elif position.x > GAME_WIDTH:
 		position.x = 0.0
+		wrapped = true
+
+	_update_visual(delta, wrapped)
+
+func _update_visual(delta: float, force_snap: bool) -> void:
+	if not _visual_node:
+		return
+	if visual_fps <= 0.0 or force_snap:
+		_visual_accum = 0.0
+		_snap_visual_to_body()
+	else:
+		_visual_accum += delta
+		var step := 1.0 / visual_fps
+		if _visual_accum >= step:
+			# Keep remainder for stable pacing, but avoid a big backlog after long frames.
+			_visual_accum = fmod(_visual_accum, step)
+			_snap_visual_to_body()
+	# Keep the sprite frozen at the last snapped world position between ticks,
+	# while still inheriting the Player's scale (no top_level).
+	_visual_node.global_position = _snapped_world_pos
+
+func _snap_visual_to_body() -> void:
+	if _visual_node:
+		_snapped_world_pos = to_global(_visual_offset)
+		_visual_node.global_position = _snapped_world_pos
 
 func boost_jump(custom_velocity: float = BOOST_VELOCITY) -> void:
 	velocity.y = custom_velocity
@@ -64,9 +115,10 @@ func boost_jump(custom_velocity: float = BOOST_VELOCITY) -> void:
 	squash_stretch()
 
 func squash_stretch() -> void:
-	var sprite := get_node_or_null("Sprite2D")
-	if sprite:
-		sprite.scale = Vector2(3.1, 1.9)
+	if _visual_node:
+		# Scale relative to the sprite's authored base scale (scene uses 0.5),
+		# so landing/boosts never blow it up to a hardcoded oversized value.
+		_visual_node.scale = Vector2(_visual_base_scale.x * 1.24, _visual_base_scale.y * 0.76)
 		var tween := create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-		tween.tween_property(sprite, "scale", Vector2(2.5, 2.5), 0.18)
+		tween.tween_property(_visual_node, "scale", _visual_base_scale, 0.18)

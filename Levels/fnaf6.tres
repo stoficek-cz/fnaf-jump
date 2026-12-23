@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LevelTheme" format=3 uid="uid://dqk3r8mvpd6pf"]
 
-[ext_resource type="Texture2D" uid="uid://bqm3lruvoydnk" path="res://Assets/fnaf6assets/mg_fnaf6_end.png" id="1_5luw4"]
+[ext_resource type="Texture2D" uid="uid://bqm3lruvoydnk" path="res://Assets/fnaf6assets/bg_fnaf6_end.png" id="1_5luw4"]
 [ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_dtwsi"]
 [ext_resource type="Texture2D" uid="uid://bwop0g6wrah4v" path="res://Assets/fnaf6assets/bg_fnaf6_middle.png" id="2_86r5a"]
 [ext_resource type="Texture2D" uid="uid://bnc5s70xqe4dx" path="res://Assets/fnaf6assets/bg_fnaf6_start.png" id="3_cf885"]

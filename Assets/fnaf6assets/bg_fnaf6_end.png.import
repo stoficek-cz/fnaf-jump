@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqm3lruvoydnk"
-path="res://.godot/imported/mg_fnaf6_end.png-44adb47f3b805a0b288dee03dc2fe193.ctex"
+path="res://.godot/imported/bg_fnaf6_end.png-b0dfd07e8223ffedc7ba1abb4cd62430.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/fnaf6assets/mg_fnaf6_end.png"
-dest_files=["res://.godot/imported/mg_fnaf6_end.png-44adb47f3b805a0b288dee03dc2fe193.ctex"]
+source_file="res://Assets/fnaf6assets/bg_fnaf6_end.png"
+dest_files=["res://.godot/imported/bg_fnaf6_end.png-b0dfd07e8223ffedc7ba1abb4cd62430.ctex"]
 
 [params]
 

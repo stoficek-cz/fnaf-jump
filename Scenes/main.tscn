@@ -8,7 +8,16 @@
 [ext_resource type="Resource" uid="uid://cmdshfmda66u3" path="res://Levels/fnaf4.tres" id="6_hptm8"]
 [ext_resource type="Resource" uid="uid://coasikl077e84" path="res://Levels/fnaf5.tres" id="7_d1ilt"]
 [ext_resource type="Resource" uid="uid://dqk3r8mvpd6pf" path="res://Levels/fnaf6.tres" id="8_6iyac"]
+[ext_resource type="Shader" uid="uid://ccys8xoboo8de" path="res://crt_overlay.gdshader" id="10_hptm8"]
 [ext_resource type="Script" uid="uid://c5is4hpe2qokc" path="res://Scripts/main.gd" id="main_script"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d1ilt"]
+shader = ExtResource("10_hptm8")
+shader_parameter/curvature = 0.08
+shader_parameter/scanline_opacity = 0.48
+shader_parameter/scanline_count = 220.0
+shader_parameter/vignette_intensity = 0.48
+shader_parameter/border_color = Color(0.025, 0.025, 0.03, 1)
 
 [node name="Main" type="Node2D" unique_id=1515447185]
 script = ExtResource("main_script")
@@ -85,3 +94,12 @@ offset_right = 218.0
 offset_bottom = 687.0
 theme_override_font_sizes/font_size = 32
 text = "RESTART"
+
+[node name="CRTOverlay" type="CanvasLayer" parent="." unique_id=669126270]
+layer = 100
+
+[node name="CRTShaderRect" type="ColorRect" parent="CRTOverlay" unique_id=372305232]
+material = SubResource("ShaderMaterial_d1ilt")
+offset_right = 540.0
+offset_bottom = 960.0
+mouse_filter = 2
