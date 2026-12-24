@@ -10,7 +10,8 @@ const GAME_WIDTH := 540.0
 const SCREEN_CENTER_X := 270.0
 const DEADZONE := 15.0
 const MAX_CONTROL_DISTANCE := 180.0
-const FALLBACK_SKIN_TEXTURE := "res://Assets/special/buff_helpy.png"
+const FALLBACK_SKIN_TEXTURE := "res://Assets/fnaf1assets/fnaf1_animatronics/night_guard.png"
+const EXCLUDED_TEXTURE_TOKENS := ["faztoken", "freddyove", "purpleguy"]
 var is_invincible := false
 
 var _visual_accum: float = 0.0
@@ -36,12 +37,18 @@ func _apply_skin() -> void:
 		return
 
 	var game_data: Node = get_node_or_null("/root/GameData")
-	var skins: Dictionary = game_data.get("SKINS") if game_data != null and game_data.get("SKINS") is Dictionary else {}
-	var skin_id: String = str(game_data.get("selected_skin")) if game_data != null else ""
+	var skins: Dictionary = {}
+	var skin_id: String = ""
+	if game_data != null:
+		if game_data.has_method("get_valid_skins"):
+			skins = game_data.get_valid_skins()
+		elif game_data.get("SKINS") is Dictionary:
+			skins = game_data.get("SKINS")
+		skin_id = str(game_data.get("selected_skin"))
 	var path: String = ""
 	if skins.has(skin_id) and skins[skin_id] is Dictionary:
 		path = str(skins[skin_id].get("texture", ""))
-	if path.is_empty() or not ResourceLoader.exists(path):
+	if not _is_valid_skin_texture(path):
 		path = FALLBACK_SKIN_TEXTURE
 
 	var texture: Texture2D = load(path) as Texture2D
@@ -49,6 +56,18 @@ func _apply_skin() -> void:
 		texture = load(FALLBACK_SKIN_TEXTURE) as Texture2D
 	sprite.texture = texture
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+func _is_valid_skin_texture(path: String) -> bool:
+	if path.is_empty():
+		return false
+	var lower_path: String = path.to_lower()
+	for raw_token in EXCLUDED_TEXTURE_TOKENS:
+		var token: String = str(raw_token)
+		if lower_path.contains(token):
+			return false
+	if OS.has_feature("editor"):
+		return FileAccess.file_exists(path)
+	return ResourceLoader.exists(path)
 
 func _find_visual_node() -> Node2D:
 	var n := get_node_or_null("Sprite2D")

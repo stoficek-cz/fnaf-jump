@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dx52cx3qagf3t"]
 
 [ext_resource type="Script" uid="uid://buytinf1wjefm" path="res://Scripts/player.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" path="res://Assets/special/buff_helpy.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" path="res://Assets/fnaf1assets/fnaf1_animatronics/night_guard.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7h52f"]
 size = Vector2(40, 42)
