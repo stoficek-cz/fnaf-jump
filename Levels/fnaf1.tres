@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_t64ra"]
 [ext_resource type="Texture2D" uid="uid://j6cjwyt4vq5w" path="res://Assets/fnaf1assets/bg_fnaf1_middle.png" id="2_gd8sa"]
 [ext_resource type="Texture2D" uid="uid://6pn4k3yr6uso" path="res://Assets/fnaf1assets/bg_fnaf1_start.png" id="3_1a6ct"]
+[ext_resource type="Texture2D" uid="uid://c211avdx37rpw" path="res://Assets/fnaf1assets/fnaf1_animatronics/bonnie.png" id="4_8yf3c"]
+[ext_resource type="Texture2D" uid="uid://duhxodl6gxqkl" path="res://Assets/fnaf1assets/fnaf1_animatronics/chica.png" id="5_pb463"]
+[ext_resource type="Texture2D" uid="uid://ca66rcgh65sa1" path="res://Assets/fnaf1assets/fnaf1_animatronics/foxy.png" id="6_xaalx"]
+[ext_resource type="Texture2D" uid="uid://dejeo0p6amrk" path="res://Assets/fnaf1assets/fnaf1_animatronics/freddy.png" id="7_wwdc0"]
+[ext_resource type="Texture2D" uid="uid://cijpra02snham" path="res://Assets/fnaf1assets/fnaf1_animatronics/golden_freddy.png" id="8_vxkha"]
 
 [resource]
 script = ExtResource("1_t64ra")
@@ -12,5 +17,5 @@ bg_middle_texture = ExtResource("2_gd8sa")
 bg_end_texture = ExtResource("1_fepfd")
 color_normal = Color(0.05914352, 0.4184847, 0.25884953, 1)
 color_moving = Color(0.19962609, 0.3972238, 0.93375665, 1)
-enemy_colors = Array[Color]([Color(0.15493721, 0.4372084, 0.4144098, 1), Color(0.6674125, 0.5928175, 0.30318478, 1), Color(0.7334659, 0.87730384, 0.8192905, 1), Color(0.4148875, 0.24964675, 0.33852345, 1)])
+enemy_textures = Array[Texture2D]([ExtResource("4_8yf3c"), ExtResource("5_pb463"), ExtResource("6_xaalx"), ExtResource("7_wwdc0"), ExtResource("8_vxkha")])
 metadata/_custom_type_script = "uid://dg68mh8kowoo3"

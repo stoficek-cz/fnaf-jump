@@ -22,44 +22,52 @@ var last_zone_theme: LevelTheme
 var highest_y := 400.0
 var last_platform_y := 600.0
 
-@onready var player: CharacterBody2D = $Player
-@onready var camera: Camera2D = $Camera2D
-@onready var platforms_container: Node2D = $Platforms
-@onready var score_label: Label = $UI/ScoreLabel
-@onready var tokens_label: Label = $UI/TokensLabel
-@onready var pause_button: Button = $UI/PauseButton
-@onready var pause_menu: Control = $UI/PauseMenu
-@onready var pause_continue_button: Button = $UI/PauseMenu/Center/VBox/ContinueButton
-@onready var pause_restart_button: Button = $UI/PauseMenu/Center/VBox/ButtonsRow/RestartButton
-@onready var pause_main_menu_button: Button = $UI/PauseMenu/Center/VBox/ButtonsRow/MainMenuButton
-@onready var death_screen: Panel = $UI/DeathScreen
-@onready var final_score_label: Label = $UI/DeathScreen/FinalScoreLabel
-@onready var restart_button: Button = $UI/DeathScreen/RestartButton
-@onready var menu_button: Button = $UI/DeathScreen/MenuButton
+@onready var player: CharacterBody2D = get_node_or_null("Player") as CharacterBody2D
+@onready var camera: Camera2D = get_node_or_null("Camera2D") as Camera2D
+@onready var platforms_container: Node2D = get_node_or_null("Platforms") as Node2D
+@onready var score_label: Label = get_node_or_null("UI/ScoreLabel") as Label
+@onready var tokens_label: Label = get_node_or_null("UI/TokensLabel") as Label
+@onready var pause_button: Button = get_node_or_null("UI/PauseButton") as Button
+@onready var pause_menu: Control = get_node_or_null("UI/PauseMenu") as Control
+@onready var pause_continue_button: Button = get_node_or_null("UI/PauseMenu/Center/VBox/ContinueButton") as Button
+@onready var pause_restart_button: Button = get_node_or_null("UI/PauseMenu/Center/VBox/ButtonsRow/RestartButton") as Button
+@onready var pause_main_menu_button: Button = get_node_or_null("UI/PauseMenu/Center/VBox/ButtonsRow/MainMenuButton") as Button
+@onready var death_screen: Panel = get_node_or_null("UI/DeathScreen") as Panel
+@onready var final_score_label: Label = get_node_or_null("UI/DeathScreen/Center/VBox/FinalScoreLabel") as Label
+@onready var restart_button: Button = get_node_or_null("UI/DeathScreen/Center/VBox/ButtonsRow/RestartButton") as Button
+@onready var menu_button: Button = get_node_or_null("UI/DeathScreen/Center/VBox/ButtonsRow/MenuButton") as Button
 
 func _ready() -> void:
+	if camera == null or player == null or platforms_container == null:
+		push_warning("Main: missing required nodes (Player, Camera2D, Platforms); aborting setup.")
+		return
+
 	camera.position = Vector2(GAME_WIDTH / 2.0, GAME_HEIGHT / 2.0)
 	start_y = player.position.y
 	score = 0
 	is_game_over = false
 	highest_y = player.position.y
-	tokens_label.text = "Tokens: " + str(GameData.total_tokens)
+	update_tokens_ui()
 
-	death_screen.visible = false
-	pause_menu.visible = false
-	restart_button.pressed.connect(_on_restart_button_pressed)
-	menu_button.pressed.connect(_on_menu_button_pressed)
-	pause_button.pressed.connect(_on_pause_button_pressed)
-	pause_continue_button.pressed.connect(_on_pause_continue_button_pressed)
-	pause_restart_button.pressed.connect(_on_pause_restart_button_pressed)
-	pause_main_menu_button.pressed.connect(_on_pause_main_menu_button_pressed)
+	if death_screen != null:
+		death_screen.visible = false
+	if pause_menu != null:
+		pause_menu.visible = false
+	_connect_pressed(restart_button, _on_restart_button_pressed)
+	_connect_pressed(menu_button, _on_menu_button_pressed)
+	_connect_pressed(pause_button, _on_pause_button_pressed)
+	_connect_pressed(pause_continue_button, _on_pause_continue_button_pressed)
+	_connect_pressed(pause_restart_button, _on_pause_restart_button_pressed)
+	_connect_pressed(pause_main_menu_button, _on_pause_main_menu_button_pressed)
 
 	_create_level_banner()
 
 	var start_zone := _get_or_create_zone(0)
 	if not start_zone.is_empty():
-		current_level = start_zone["theme"]
-		_show_level_banner(current_level.level_name)
+		var zone_theme: LevelTheme = start_zone.get("theme")
+		if zone_theme != null:
+			current_level = zone_theme
+			_show_level_banner(zone_theme.level_name)
 
 	spawn_platform(Vector2(GAME_WIDTH / 2.0, 600.0))
 
@@ -68,23 +76,44 @@ func _ready() -> void:
 		var random_x := randf_range(65.0, GAME_WIDTH - 65.0)
 		spawn_platform(Vector2(random_x, last_platform_y))
 
+func _connect_pressed(button: Button, callable: Callable) -> void:
+	if button == null or not is_instance_valid(button):
+		return
+	if not button.pressed.is_connected(callable):
+		button.pressed.connect(callable)
+
+func _set_label_text(label: Label, text: String) -> void:
+	if label == null or not is_instance_valid(label):
+		return
+	label.text = text
+
+func _get_game_data() -> Node:
+	return get_node_or_null("/root/GameData")
+
 func get_difficulty() -> float:
-	return clamp(float(score) / 1500.0, 0.0, 1.0)
+	return clampf(float(score) / 1500.0, 0.0, 1.0)
 
 func update_tokens_ui() -> void:
-	tokens_label.text = "Tokens: " + str(GameData.total_tokens)
+	var game_data: Node = _get_game_data()
+	var token_count: int = int(game_data.get("total_tokens")) if game_data != null else 0
+	_set_label_text(tokens_label, "Tokens: " + str(token_count))
 
 func trigger_game_over() -> void:
 	if is_game_over:
 		return
 	is_game_over = true
-	player.set_physics_process(false)
-	score_label.visible = false
-	final_score_label.text = "Skóre: " + str(score)
-	death_screen.visible = true
+	if player != null and is_instance_valid(player):
+		player.set_physics_process(false)
+	if score_label != null and is_instance_valid(score_label):
+		score_label.visible = false
+	_set_label_text(final_score_label, "Final score: " + str(score))
+	if death_screen != null and is_instance_valid(death_screen):
+		death_screen.visible = true
 
 func _process(_delta: float) -> void:
-	if is_game_over:
+	if is_game_over or player == null or camera == null or platforms_container == null:
+		return
+	if not is_instance_valid(player) or not is_instance_valid(camera) or not is_instance_valid(platforms_container):
 		return
 
 	var player_zone_idx := _get_zone_index_at_y(player.position.y)
@@ -92,66 +121,98 @@ func _process(_delta: float) -> void:
 		last_zone_index = player_zone_idx
 		var z := _get_or_create_zone(player_zone_idx)
 		if not z.is_empty():
-			current_level = z["theme"]
-			_show_level_banner(current_level.level_name)
+			var zone_theme: LevelTheme = z.get("theme")
+			if zone_theme != null:
+				current_level = zone_theme
+				_show_level_banner(zone_theme.level_name)
 
 	for i in range(active_zones.size() - 1, -1, -1):
-		var z := active_zones[i]
-		var zone_node: Control = z["node"]
-		if zone_node.position.y > camera.position.y + 1200.0:
-			zone_node.queue_free()
+		var z: Dictionary = active_zones[i]
+		var zone_node: Control = z.get("node") as Control
+		var zone_is_gone: bool = zone_node == null or not is_instance_valid(zone_node)
+		if zone_is_gone or zone_node.position.y > camera.position.y + 1200.0:
+			if not zone_is_gone:
+				zone_node.queue_free()
 			active_zones.remove_at(i)
 
 	if player.position.y < highest_y:
 		highest_y = player.position.y
 		camera.position.y = highest_y
 		score = int((start_y - highest_y) / 10.0)
-		score_label.text = str(score)
+		_set_label_text(score_label, str(score))
 
-	var diff := get_difficulty()
-	while last_platform_y > camera.position.y - 600.0:
-		var min_gap: float = lerp(95.0, 135.0, diff)
-		var max_gap: float = lerp(130.0, 185.0, diff)
-		last_platform_y -= randf_range(min_gap, max_gap)
-		var random_x := randf_range(65.0, GAME_WIDTH - 65.0)
-		spawn_platform(Vector2(random_x, last_platform_y))
+	if not is_nan(camera.position.y) and not is_inf(camera.position.y) and not is_nan(last_platform_y) and not is_inf(last_platform_y):
+		var spawn_guard := 0
+		while last_platform_y > camera.position.y - 600.0 and spawn_guard < 64:
+			spawn_guard += 1
+			var diff := get_difficulty()
+			var min_gap: float = lerpf(95.0, 135.0, diff)
+			var max_gap: float = lerpf(130.0, 185.0, diff)
+			last_platform_y -= randf_range(min_gap, max_gap)
+			var random_x := randf_range(65.0, GAME_WIDTH - 65.0)
+			spawn_platform(Vector2(random_x, last_platform_y))
 
 	for child in platforms_container.get_children():
-		if child.position.y > camera.position.y + 600.0:
+		if is_instance_valid(child) and child.position.y > camera.position.y + 600.0:
 			child.queue_free()
 
 	if player.position.y > camera.position.y + 520.0:
 		trigger_game_over()
 
 func _on_restart_button_pressed() -> void:
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	var tree := get_tree()
+	if tree == null:
+		return
+	tree.paused = false
+	tree.reload_current_scene()
 
 func _on_menu_button_pressed() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+	var tree := get_tree()
+	if tree == null:
+		return
+	tree.paused = false
+	tree.change_scene_to_file("res://Scenes/menu.tscn")
 
 func _on_pause_button_pressed() -> void:
 	if is_game_over:
 		return
-	get_tree().paused = true
-	pause_menu.visible = true
-	pause_button.text = "||"
+	var tree := get_tree()
+	if tree == null:
+		return
+	tree.paused = true
+	if pause_menu != null and is_instance_valid(pause_menu):
+		pause_menu.visible = true
+	if pause_button != null and is_instance_valid(pause_button):
+		pause_button.text = "||"
 
 func _on_pause_continue_button_pressed() -> void:
-	get_tree().paused = false
-	pause_menu.visible = false
+	var tree := get_tree()
+	if tree == null:
+		return
+	tree.paused = false
+	if pause_menu != null and is_instance_valid(pause_menu):
+		pause_menu.visible = false
 
 func _on_pause_restart_button_pressed() -> void:
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	var tree := get_tree()
+	if tree == null:
+		return
+	tree.paused = false
+	tree.reload_current_scene()
 
 func _on_pause_main_menu_button_pressed() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+	var tree := get_tree()
+	if tree == null:
+		return
+	tree.paused = false
+	tree.change_scene_to_file("res://Scenes/menu.tscn")
 
 func spawn_platform(pos: Vector2) -> void:
+	if platforms_container == null or not is_instance_valid(platforms_container) or PLATFORM_SCENE == null:
+		return
 	var platform := PLATFORM_SCENE.instantiate()
+	if platform == null or not platform.has_method("apply_level"):
+		return
 	platform.position = pos
 	var diff := get_difficulty()
 
@@ -160,8 +221,8 @@ func spawn_platform(pos: Vector2) -> void:
 			platform.type = platform.PlatformType.NORMAL
 			last_was_breakable = false
 		else:
-			var moving_chance: float = lerp(0.15, 0.35, diff)
-			var disappearing_chance: float = lerp(0.10, 0.25, diff)
+			var moving_chance: float = lerpf(0.15, 0.35, diff)
+			var disappearing_chance: float = lerpf(0.10, 0.25, diff)
 			var roll := randf()
 			if roll < moving_chance:
 				platform.type = platform.PlatformType.MOVING
@@ -177,26 +238,31 @@ func spawn_platform(pos: Vector2) -> void:
 				last_was_breakable = false
 
 	var zone := _get_or_create_zone(_get_zone_index_at_y(pos.y))
-	var platform_theme: LevelTheme = zone.get("theme", current_level)
+	var platform_theme: LevelTheme = zone.get("theme")
+	if platform_theme == null:
+		platform_theme = current_level
 
 	platforms_container.add_child(platform)
 	platform.apply_level(platform_theme)
 
 	if pos.y < 550.0 and (platform.type == platform.PlatformType.NORMAL or platform.type == platform.PlatformType.MOVING):
-		if randf() < 0.15:
+		if SPRING_SCENE != null and randf() < 0.15:
 			var spring := SPRING_SCENE.instantiate()
-			spring.position = Vector2(randf_range(-30.0, 30.0), -10.0)
-			platform.add_child(spring)
-		elif score > 30 and randf() < lerp(0.08, 0.20, diff):
+			if spring != null:
+				spring.position = Vector2(randf_range(-30.0, 30.0), -10.0)
+				platform.add_child(spring)
+		elif ENEMY_SCENE != null and score > 30 and randf() < lerpf(0.08, 0.20, diff):
 			var walker := ENEMY_SCENE.instantiate()
-			walker.position = Vector2(randf_range(-25.0, 25.0), -28.0)
-			platform.add_child(walker)
-			walker.apply_level(platform_theme)
+			if walker != null and walker.has_method("apply_level"):
+				walker.position = Vector2(randf_range(-12.0, 12.0), -56.0)
+				platform.add_child(walker)
+				walker.apply_level(platform_theme)
 
-	if pos.y < 450.0 and randf() < 0.25:
+	if TOKEN_SCENE != null and pos.y < 450.0 and randf() < 0.25:
 		var token := TOKEN_SCENE.instantiate()
-		token.position = pos + Vector2(0.0, -45.0)
-		platforms_container.add_child(token)
+		if token != null:
+			token.position = pos + Vector2(0.0, -45.0)
+			platforms_container.add_child(token)
 
 func _get_score_at_y(world_y: float) -> int:
 	return int(maxf(0.0, (start_y - world_y) / 10.0))
@@ -214,14 +280,20 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 		if z["index"] == zone_idx:
 			return z
 
-	if levels.is_empty():
+	var valid_levels: Array[LevelTheme] = []
+	for candidate in levels:
+		if candidate != null and is_instance_valid(candidate):
+			valid_levels.append(candidate)
+	if valid_levels.is_empty():
 		return {}
 
-	var chosen_theme: LevelTheme = levels[0]
-	if levels.size() > 1:
-		chosen_theme = levels.pick_random()
-		while chosen_theme == last_zone_theme:
-			chosen_theme = levels.pick_random()
+	var chosen_theme: LevelTheme = valid_levels[0]
+	if valid_levels.size() > 1:
+		chosen_theme = valid_levels.pick_random()
+		var attempts := 0
+		while chosen_theme == last_zone_theme and attempts < 8:
+			chosen_theme = valid_levels.pick_random()
+			attempts += 1
 	last_zone_theme = chosen_theme
 
 	var start_score := zone_idx * LEVEL_STEP_SCORE
@@ -229,7 +301,7 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 
 	var bottom_y := start_y - (float(start_score) * 10.0)
 	var top_y := start_y - (float(end_score) * 10.0)
-	if zone_idx == 0:
+	if zone_idx == 0 and camera != null and is_instance_valid(camera):
 		# The first zone must reach the bottom edge of the starting viewport.
 		# The old arbitrary +1000 extension pushed the start art (and its floor
 		# details) below the visible screen.
@@ -289,7 +361,7 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 				mid_color.color = chosen_theme.bg_color
 				zone_node.add_child(mid_color)
 
-		if start_h > 0.0:
+		if start_h > 0.0 and chosen_theme.bg_start_texture != null:
 			var start_rect := TextureRect.new()
 			# Anchor the bottom of the start art exactly on bottom_y. Its floor
 			# details (the bed in FNaF 4, etc.) stay inside the viewport.
@@ -305,7 +377,7 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 			start_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			zone_node.add_child(start_rect)
 
-		if end_h > 0.0:
+		if end_h > 0.0 and chosen_theme.bg_end_texture != null:
 			var end_rect := TextureRect.new()
 			end_rect.position = Vector2(0.0, 0.0)
 			end_rect.size = Vector2(GAME_WIDTH, ceilf(end_h))
@@ -354,6 +426,9 @@ func _get_or_create_zone(zone_idx: int) -> Dictionary:
 	return zone_data
 
 func _create_level_banner() -> void:
+	var ui := get_node_or_null("UI")
+	if ui == null or not is_instance_valid(ui):
+		return
 	level_banner = Label.new()
 	level_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	level_banner.position = Vector2(20, 95)
@@ -362,11 +437,15 @@ func _create_level_banner() -> void:
 	level_banner.add_theme_color_override("font_outline_color", Color.BLACK)
 	level_banner.add_theme_constant_override("outline_size", 6)
 	level_banner.modulate.a = 0.0
-	$UI.add_child(level_banner)
+	ui.add_child(level_banner)
 
 func _show_level_banner(text_to_show: String) -> void:
+	if level_banner == null or not is_instance_valid(level_banner):
+		return
 	level_banner.text = text_to_show
 	level_banner.modulate.a = 1.0
+	if not is_inside_tree():
+		return
 	var tween := create_tween()
 	tween.tween_interval(2.2)
 	tween.tween_property(level_banner, "modulate:a", 0.0, 0.8)

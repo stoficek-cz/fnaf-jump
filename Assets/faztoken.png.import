@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://x67rgn6cb61e"
-path="res://.godot/imported/purpleguy.png-a917c9ee89522134723b48eb89796076.ctex"
+uid="uid://qrmftdpo4bkc"
+path="res://.godot/imported/faztoken.png-5660a5c1b596aa1f08d8c8efe736755f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/special/purpleguy.png"
-dest_files=["res://.godot/imported/purpleguy.png-a917c9ee89522134723b48eb89796076.ctex"]
+source_file="res://Assets/faztoken.png"
+dest_files=["res://.godot/imported/faztoken.png-5660a5c1b596aa1f08d8c8efe736755f.ctex"]
 
 [params]
 

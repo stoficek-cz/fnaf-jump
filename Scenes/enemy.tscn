@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://djlgtukugvsre" path="res://Scripts/enemy.gd" id="1_enemy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
-size = Vector2(21.5, 26.5)
+size = Vector2(53, 92)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7h52f"]
 
@@ -14,6 +14,7 @@ script = ExtResource("1_enemy")
 shape = SubResource("RectangleShape2D_enemy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1655142455]
-position = Vector2(0.12499964, -0.37499928)
-scale = Vector2(21.75, 26.750002)
+texture_filter = 1
+position = Vector2(0, 0)
+scale = Vector2(53, 92)
 texture = SubResource("PlaceholderTexture2D_7h52f")

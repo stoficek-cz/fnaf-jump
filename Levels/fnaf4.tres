@@ -4,6 +4,14 @@
 [ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_pdblv"]
 [ext_resource type="Texture2D" uid="uid://b1yn73lppwp5v" path="res://Assets/fnaf4assets/bg_fnaf4_middle.png" id="2_xgnh1"]
 [ext_resource type="Texture2D" uid="uid://c6yxjtvtebhwk" path="res://Assets/fnaf4assets/bg_fnaf4_start.png" id="3_bqt2o"]
+[ext_resource type="Texture2D" uid="uid://dnqncb7tk7lsj" path="res://Assets/fnaf4assets/fnaf4_animatronics/freddle.png" id="4_ebcwd"]
+[ext_resource type="Texture2D" uid="uid://bw01iukdhmyx2" path="res://Assets/fnaf4assets/fnaf4_animatronics/nightmare.png" id="5_vbv2j"]
+[ext_resource type="Texture2D" uid="uid://83ca40ah0tlv" path="res://Assets/fnaf4assets/fnaf4_animatronics/nightmare_bonnie.png" id="6_m8qrt"]
+[ext_resource type="Texture2D" uid="uid://o2vk1r26pxyt" path="res://Assets/fnaf4assets/fnaf4_animatronics/nightmare_chica.png" id="7_e3pnn"]
+[ext_resource type="Texture2D" uid="uid://b8e5brd7lqva8" path="res://Assets/fnaf4assets/fnaf4_animatronics/nightmare_foxy.png" id="8_efs8f"]
+[ext_resource type="Texture2D" uid="uid://cqjvpwdh2wrqg" path="res://Assets/fnaf4assets/fnaf4_animatronics/nightmare_fredbear.png" id="9_m7jcu"]
+[ext_resource type="Texture2D" uid="uid://caijw8hirt4pq" path="res://Assets/fnaf4assets/fnaf4_animatronics/nightmare_freddy.png" id="10_hcv6q"]
+[ext_resource type="Texture2D" uid="uid://cw6slpigq2ie2" path="res://Assets/fnaf4assets/fnaf4_animatronics/plushtrap.png" id="11_isckk"]
 
 [resource]
 script = ExtResource("1_pdblv")
@@ -11,4 +19,5 @@ level_name = "FNaF 4"
 bg_start_texture = ExtResource("3_bqt2o")
 bg_middle_texture = ExtResource("2_xgnh1")
 bg_end_texture = ExtResource("1_bwr8j")
+enemy_textures = Array[Texture2D]([ExtResource("4_ebcwd"), ExtResource("5_vbv2j"), ExtResource("6_m8qrt"), ExtResource("7_e3pnn"), ExtResource("8_efs8f"), ExtResource("9_m7jcu"), ExtResource("10_hcv6q"), ExtResource("11_isckk")])
 metadata/_custom_type_script = "uid://dg68mh8kowoo3"

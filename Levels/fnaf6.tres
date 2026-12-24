@@ -4,12 +4,33 @@
 [ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_dtwsi"]
 [ext_resource type="Texture2D" uid="uid://bwop0g6wrah4v" path="res://Assets/fnaf6assets/bg_fnaf6_middle.png" id="2_86r5a"]
 [ext_resource type="Texture2D" uid="uid://bnc5s70xqe4dx" path="res://Assets/fnaf6assets/bg_fnaf6_start.png" id="3_cf885"]
+[ext_resource type="Texture2D" uid="uid://cef6md38ww3yb" path="res://Assets/fnaf6assets/fnaf6_animatronics/1_crate.png" id="4_y34ib"]
+[ext_resource type="Texture2D" uid="uid://ck8ok7fh1yceu" path="res://Assets/fnaf6assets/fnaf6_animatronics/bucket_bob.png" id="5_a2dj8"]
+[ext_resource type="Texture2D" uid="uid://c66wcrohecq35" path="res://Assets/fnaf6assets/fnaf6_animatronics/el_chip.png" id="6_8fehm"]
+[ext_resource type="Texture2D" uid="uid://wbus7ea2jbc0" path="res://Assets/fnaf6assets/fnaf6_animatronics/funtime_chica.png" id="7_wyurh"]
+[ext_resource type="Texture2D" uid="uid://brpyw1tfjpdbd" path="res://Assets/fnaf6assets/fnaf6_animatronics/happy_frog.png" id="8_f4nxy"]
+[ext_resource type="Texture2D" uid="uid://dk5voastntedc" path="res://Assets/fnaf6assets/fnaf6_animatronics/lefty.png" id="9_2b22k"]
+[ext_resource type="Texture2D" uid="uid://dpcclmh4m75ol" path="res://Assets/fnaf6assets/fnaf6_animatronics/molten_freddy.png" id="10_fcwes"]
+[ext_resource type="Texture2D" uid="uid://bkiaqv45cfq61" path="res://Assets/fnaf6assets/fnaf6_animatronics/mr_can-do.png" id="11_rrypf"]
+[ext_resource type="Texture2D" uid="uid://dts4v3oclu16w" path="res://Assets/fnaf6assets/fnaf6_animatronics/mr_hippo.png" id="12_qk8j5"]
+[ext_resource type="Texture2D" uid="uid://rg60xpw5bt8i" path="res://Assets/fnaf6assets/fnaf6_animatronics/mr_hugs.png" id="13_wpefh"]
+[ext_resource type="Texture2D" uid="uid://djtwwae1uppxg" path="res://Assets/fnaf6assets/fnaf6_animatronics/music_man.png" id="14_01lwo"]
+[ext_resource type="Texture2D" uid="uid://5o32wxbanvyh" path="res://Assets/fnaf6assets/fnaf6_animatronics/nedd_bear.png" id="15_pym7d"]
+[ext_resource type="Texture2D" uid="uid://bctc7d6cetmej" path="res://Assets/fnaf6assets/fnaf6_animatronics/orville_elepthant.png" id="16_nrpqn"]
+[ext_resource type="Texture2D" uid="uid://ch61hpj8mmkw6" path="res://Assets/fnaf6assets/fnaf6_animatronics/pan_stan.png" id="17_b8il6"]
+[ext_resource type="Texture2D" uid="uid://jiqvrfxqts8k" path="res://Assets/fnaf6assets/fnaf6_animatronics/pigpatch.png" id="18_8wpdx"]
+[ext_resource type="Texture2D" uid="uid://uwsj4epl4if7" path="res://Assets/fnaf6assets/fnaf6_animatronics/rockstar_bonnie.png" id="19_1oa8b"]
+[ext_resource type="Texture2D" uid="uid://dkp0s105qbop6" path="res://Assets/fnaf6assets/fnaf6_animatronics/rockstar_chica.png" id="20_1tlel"]
+[ext_resource type="Texture2D" uid="uid://bysl7g5g73lfh" path="res://Assets/fnaf6assets/fnaf6_animatronics/rockstar_foxy.png" id="21_ayeim"]
+[ext_resource type="Texture2D" uid="uid://b6dclusq1l4o4" path="res://Assets/fnaf6assets/fnaf6_animatronics/rockstar_freddy.png" id="22_2ruj8"]
+[ext_resource type="Texture2D" uid="uid://b1g0bfl1p8u6u" path="res://Assets/fnaf6assets/fnaf6_animatronics/scraptrap.png" id="23_ljh54"]
+[ext_resource type="Texture2D" uid="uid://ceyd8nn6osuxi" path="res://Assets/fnaf6assets/fnaf6_animatronics/scrap_baby.png" id="24_xxf15"]
 
 [resource]
 script = ExtResource("1_dtwsi")
 level_name = "FNaF 6"
-bg_color = Color(0.19076374, 0.15464658, 0.10203733, 1)
 bg_start_texture = ExtResource("3_cf885")
 bg_middle_texture = ExtResource("2_86r5a")
 bg_end_texture = ExtResource("1_5luw4")
+enemy_textures = Array[Texture2D]([ExtResource("4_y34ib"), ExtResource("5_a2dj8"), ExtResource("6_8fehm"), ExtResource("7_wyurh"), ExtResource("8_f4nxy"), ExtResource("9_2b22k"), ExtResource("10_fcwes"), ExtResource("11_rrypf"), ExtResource("12_qk8j5"), ExtResource("13_wpefh"), ExtResource("14_01lwo"), ExtResource("15_pym7d"), ExtResource("16_nrpqn"), ExtResource("17_b8il6"), ExtResource("18_8wpdx"), ExtResource("19_1oa8b"), ExtResource("20_1tlel"), ExtResource("21_ayeim"), ExtResource("22_2ruj8"), ExtResource("23_ljh54"), null, ExtResource("24_xxf15")])
 metadata/_custom_type_script = "uid://dg68mh8kowoo3"

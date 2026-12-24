@@ -10,6 +10,7 @@ const GAME_WIDTH := 540.0
 const SCREEN_CENTER_X := 270.0
 const DEADZONE := 15.0
 const MAX_CONTROL_DISTANCE := 180.0
+const FALLBACK_SKIN_TEXTURE := "res://Assets/special/buff_helpy.png"
 var is_invincible := false
 
 var _visual_accum: float = 0.0
@@ -21,20 +22,43 @@ var _visual_base_scale: Vector2 = Vector2.ONE
 func _ready() -> void:
 	add_to_group("player")
 	_visual_node = _find_visual_node()
-	if _visual_node:
+	if _visual_node != null and is_instance_valid(_visual_node):
 		_visual_offset = _visual_node.position
 		_visual_base_scale = _visual_node.scale
+		_apply_skin()
 		_snap_visual_to_body()
+
+func _apply_skin() -> void:
+	if _visual_node == null or not is_instance_valid(_visual_node):
+		return
+	var sprite: Sprite2D = _visual_node as Sprite2D
+	if sprite == null:
+		return
+
+	var game_data: Node = get_node_or_null("/root/GameData")
+	var skins: Dictionary = game_data.get("SKINS") if game_data != null and game_data.get("SKINS") is Dictionary else {}
+	var skin_id: String = str(game_data.get("selected_skin")) if game_data != null else ""
+	var path: String = ""
+	if skins.has(skin_id) and skins[skin_id] is Dictionary:
+		path = str(skins[skin_id].get("texture", ""))
+	if path.is_empty() or not ResourceLoader.exists(path):
+		path = FALLBACK_SKIN_TEXTURE
+
+	var texture: Texture2D = load(path) as Texture2D
+	if texture == null:
+		texture = load(FALLBACK_SKIN_TEXTURE) as Texture2D
+	sprite.texture = texture
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func _find_visual_node() -> Node2D:
 	var n := get_node_or_null("Sprite2D")
 	if n is Node2D:
-		return n
+		return n as Node2D
 	n = get_node_or_null("AnimatedSprite2D")
 	if n is Node2D:
-		return n
+		return n as Node2D
 	for child in get_children():
-		if child is Sprite2D or child is AnimatedSprite2D:
+		if is_instance_valid(child) and (child is Sprite2D or child is AnimatedSprite2D):
 			return child as Node2D
 	return null
 
@@ -59,8 +83,10 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		for i in range(get_slide_collision_count()):
 			var col := get_slide_collision(i)
+			if col == null:
+				continue
 			var collider := col.get_collider()
-			if collider and collider.has_method("on_player_landed"):
+			if collider != null and is_instance_valid(collider) and collider.has_method("on_player_landed"):
 				collider.on_player_landed(self)
 				break
 
@@ -69,7 +95,7 @@ func _physics_process(delta: float) -> void:
 		squash_stretch()
 
 	# Vizuální blikání během nezranitelnosti z pružiny
-	if _visual_node:
+	if _visual_node != null and is_instance_valid(_visual_node):
 		if is_invincible:
 			_visual_node.modulate.a = 0.55 if int(Time.get_ticks_msec() / 70.0) % 2 == 0 else 1.0
 		else:
@@ -87,7 +113,7 @@ func _physics_process(delta: float) -> void:
 	_update_visual(delta, wrapped)
 
 func _update_visual(delta: float, force_snap: bool) -> void:
-	if not _visual_node:
+	if _visual_node == null or not is_instance_valid(_visual_node):
 		return
 	if visual_fps <= 0.0 or force_snap:
 		_visual_accum = 0.0
@@ -104,7 +130,7 @@ func _update_visual(delta: float, force_snap: bool) -> void:
 	_visual_node.global_position = _snapped_world_pos
 
 func _snap_visual_to_body() -> void:
-	if _visual_node:
+	if _visual_node != null and is_instance_valid(_visual_node):
 		_snapped_world_pos = to_global(_visual_offset)
 		_visual_node.global_position = _snapped_world_pos
 
@@ -115,10 +141,13 @@ func boost_jump(custom_velocity: float = BOOST_VELOCITY) -> void:
 	squash_stretch()
 
 func squash_stretch() -> void:
-	if _visual_node:
-		# Scale relative to the sprite's authored base scale (scene uses 0.5),
-		# so landing/boosts never blow it up to a hardcoded oversized value.
-		_visual_node.scale = Vector2(_visual_base_scale.x * 1.24, _visual_base_scale.y * 0.76)
-		var tween := create_tween()
-		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-		tween.tween_property(_visual_node, "scale", _visual_base_scale, 0.18)
+	if _visual_node == null or not is_instance_valid(_visual_node):
+		return
+	# Scale relative to the sprite's authored base scale (scene uses 0.5),
+	# so landing/boosts never blow it up to a hardcoded oversized value.
+	_visual_node.scale = Vector2(_visual_base_scale.x * 1.24, _visual_base_scale.y * 0.76)
+	if not is_inside_tree():
+		return
+	var tween := create_tween()
+	tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(_visual_node, "scale", _visual_base_scale, 0.18)

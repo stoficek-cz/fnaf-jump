@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cv7bl8loclyy6" path="res://Scripts/menu.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://ccys8xoboo8de" path="res://crt_overlay.gdshader" id="2_crt_shader"]
-[ext_resource type="Texture2D" uid="uid://d300nql4j8vmw" path="res://Assets/characters-fnaf.png" id="3_char_tex"]
+[ext_resource type="Texture2D" uid="uid://qf8avevvxkwi" path="res://Assets/special/buff_helpy.png" id="3_char_tex"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_empty"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
 shader = ExtResource("2_crt_shader")
@@ -11,8 +13,9 @@ shader_parameter/scanline_opacity = 0.48
 shader_parameter/scanline_count = 220.0
 shader_parameter/vignette_intensity = 0.48
 shader_parameter/border_color = Color(0.025, 0.025, 0.03, 1)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_empty"]
+shader_parameter/rolling_bar_strength = 0.025
+shader_parameter/rolling_bar_speed = 0.06
+shader_parameter/grain_strength = 0.018
 
 [node name="Menu" type="Control" unique_id=1081485631]
 layout_mode = 3
@@ -42,13 +45,17 @@ theme_override_font_sizes/font_size = 56
 text = "FNAF JUMP"
 horizontal_alignment = 1
 
-[node name="CharacterPreview" type="Sprite2D" parent="." unique_id=511002001]
+[node name="CharacterPreview" type="TextureRect" parent="." unique_id=511002001]
+layout_mode = 1
+offset_left = 214.0
+offset_top = 295.0
+offset_right = 326.0
+offset_bottom = 407.0
 texture_filter = 1
-position = Vector2(270, 430)
-scale = Vector2(1.3, 1.3)
 texture = ExtResource("3_char_tex")
-region_enabled = true
-region_rect = Rect2(86.81978, 76.9171, 89.99852, 166.35568)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
 
 [node name="PlayButton" type="Button" parent="." unique_id=696620396]
 layout_mode = 0
@@ -58,8 +65,8 @@ offset_right = 420.0
 offset_bottom = 680.0
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxEmpty_empty")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_empty")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_empty")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_empty")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_empty")
 text = "TAP TO PLAY"
 
@@ -102,73 +109,14 @@ text = "OBCHOD SE SKINY"
 layout_mode = 2
 text = "Faz-Tokens: 0"
 
-[node name="FreddyRow" type="HBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1750889469]
+[node name="ShopScroll" type="ScrollContainer" parent="ShopPanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="Preview" type="ColorRect" parent="ShopPanel/MarginContainer/VBoxContainer/FreddyRow" unique_id=575367170]
-custom_minimum_size = Vector2(32, 32)
+[node name="ShopRows" type="VBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer/ShopScroll"]
 layout_mode = 2
-color = Color(0.55, 0.33, 0.12, 1)
-
-[node name="NameLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer/FreddyRow" unique_id=1126422198]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-text = "Freddy"
-
-[node name="FreddyBtn" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer/FreddyRow" unique_id=1409386792]
-layout_mode = 2
-text = "Vybrat"
-
-[node name="BonnieRow" type="HBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=199846960]
-layout_mode = 2
-
-[node name="Preview" type="ColorRect" parent="ShopPanel/MarginContainer/VBoxContainer/BonnieRow" unique_id=1942297990]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-color = Color(0.35, 0.35, 0.75, 1)
-
-[node name="NameLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer/BonnieRow" unique_id=1975394284]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-text = "Bonnie"
-
-[node name="BonnieBtn" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer/BonnieRow" unique_id=208554237]
-layout_mode = 2
-text = "Koupit (100)"
-
-[node name="ChicaRow" type="HBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1549267003]
-layout_mode = 2
-
-[node name="Preview" type="ColorRect" parent="ShopPanel/MarginContainer/VBoxContainer/ChicaRow" unique_id=1218570123]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-color = Color(0.95, 0.85, 0.2, 1)
-
-[node name="NameLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer/ChicaRow" unique_id=1212682018]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-text = "Chica"
-
-[node name="ChicaBtn" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer/ChicaRow" unique_id=1269812468]
-layout_mode = 2
-text = "Koupit (150)"
-
-[node name="FoxyRow" type="HBoxContainer" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1309415890]
-layout_mode = 2
-
-[node name="Preview" type="ColorRect" parent="ShopPanel/MarginContainer/VBoxContainer/FoxyRow" unique_id=1542417009]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-color = Color(0.8, 0.2, 0.15, 1)
-
-[node name="NameLabel" type="Label" parent="ShopPanel/MarginContainer/VBoxContainer/FoxyRow" unique_id=363650342]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-text = "Foxy"
-
-[node name="FoxyBtn" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer/FoxyRow" unique_id=1854513864]
-layout_mode = 2
-text = "Koupit (200)"
+size_flags_horizontal = 3
 
 [node name="CloseShopButton" type="Button" parent="ShopPanel/MarginContainer/VBoxContainer" unique_id=1690784175]
 layout_mode = 2

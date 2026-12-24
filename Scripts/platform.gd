@@ -8,25 +8,27 @@ var move_dir := 1.0
 var is_broken := false
 var is_fading := false
 
-@onready var collision: CollisionShape2D = $CollisionShape2D
-@onready var top_detector: Area2D = $TopDetector
+@onready var collision: CollisionShape2D = get_node_or_null("CollisionShape2D") as CollisionShape2D
+@onready var top_detector: Area2D = get_node_or_null("TopDetector") as Area2D
 
 func _ready() -> void:
 	for node_name in ["ColorRect", "Visual"]:
 		var old_rect := get_node_or_null(node_name)
-		if old_rect:
+		if old_rect != null and is_instance_valid(old_rect):
 			old_rect.visible = false
 
 	if type == PlatformType.BREAKABLE:
-		collision.disabled = true
-		top_detector.body_entered.connect(_on_breakable_touched)
+		if collision != null and is_instance_valid(collision):
+			collision.disabled = true
+		if top_detector != null and is_instance_valid(top_detector) and not top_detector.body_entered.is_connected(_on_breakable_touched):
+			top_detector.body_entered.connect(_on_breakable_touched)
 
 func apply_level(theme: LevelTheme) -> void:
-	if not theme:
+	if theme == null or not is_instance_valid(theme):
 		return
 
-	var sprite := get_node_or_null("Sprite2D")
-	if not sprite:
+	var sprite := get_node_or_null("Sprite2D") as Sprite2D
+	if sprite == null:
 		sprite = Sprite2D.new()
 		sprite.name = "Sprite2D"
 		add_child(sprite)
@@ -83,10 +85,11 @@ func _physics_process(delta: float) -> void:
 			queue_free()
 
 func _on_breakable_touched(body: Node2D) -> void:
-	if body.is_in_group("player") and body.velocity.y > 0.0 and not is_broken:
+	if body != null and is_instance_valid(body) and body.is_in_group("player") and body.velocity.y > 0.0 and not is_broken:
 		is_broken = true
 
 func on_player_landed(_player: Node2D) -> void:
 	if type == PlatformType.DISAPPEARING and not is_fading:
 		is_fading = true
-		collision.set_deferred("disabled", true)
+		if collision != null and is_instance_valid(collision):
+			collision.set_deferred("disabled", true)

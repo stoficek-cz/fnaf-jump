@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dx52cx3qagf3t"]
 
 [ext_resource type="Script" uid="uid://buytinf1wjefm" path="res://Scripts/player.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://d300nql4j8vmw" path="res://Assets/characters-fnaf.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" path="res://Assets/special/buff_helpy.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7h52f"]
 size = Vector2(40, 42)
@@ -16,5 +16,5 @@ shape = SubResource("RectangleShape2D_7h52f")
 position = Vector2(0, -19)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_cvnsp")
-region_enabled = true
-region_rect = Rect2(86.81978, 76.9171, 89.99852, 166.35568)
+region_enabled = false
+modulate = Color(1, 1, 1, 1)

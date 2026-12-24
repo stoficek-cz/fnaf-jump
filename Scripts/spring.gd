@@ -1,12 +1,13 @@
 extends Area2D
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
 	_generate_spring_sprite()
 
 func _generate_spring_sprite() -> void:
-	var sprite := get_node_or_null("Sprite2D")
-	if not sprite:
+	var sprite := get_node_or_null("Sprite2D") as Sprite2D
+	if sprite == null:
 		sprite = Sprite2D.new()
 		sprite.name = "Sprite2D"
 		add_child(sprite)
@@ -44,18 +45,21 @@ func _generate_spring_sprite() -> void:
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 	var rect := get_node_or_null("ColorRect")
-	if rect:
+	if rect != null and is_instance_valid(rect):
 		rect.visible = false
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and body.has_method("boost_jump"):
+	if body == null or not is_instance_valid(body):
+		return
+	if body.is_in_group("player") and body.has_method("boost_jump") and "JUMP_VELOCITY" in body:
 		# Odpálí hráče jen pokud je nad pružinou a padá dolů (nebo se právě odrazil od plošiny pod ní)
 		var is_above := body.global_position.y < global_position.y
 		var is_landing: bool = body.velocity.y > 0.0 or abs(body.velocity.y - body.JUMP_VELOCITY) < 40.0
 		if is_above and is_landing:
 			body.boost_jump()
-			var sprite := get_node_or_null("Sprite2D")
-			if sprite:
+			var sprite := get_node_or_null("Sprite2D") as Sprite2D
+			if sprite != null and is_instance_valid(sprite):
 				sprite.scale = Vector2(2.2, 3.4)
-				var tween := create_tween()
-				tween.tween_property(sprite, "scale", Vector2(2.6, 2.4), 0.2)
+				if is_inside_tree():
+					var tween := create_tween()
+					tween.tween_property(sprite, "scale", Vector2(2.6, 2.4), 0.2)

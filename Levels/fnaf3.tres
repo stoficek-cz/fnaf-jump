@@ -4,12 +4,19 @@
 [ext_resource type="Script" uid="uid://dg68mh8kowoo3" path="res://Scripts/level_theme.gd" id="1_l5n8r"]
 [ext_resource type="Texture2D" uid="uid://dyn11dbekheva" path="res://Assets/fnaf3assets/bg_fnaf3_middle.png" id="2_ebdax"]
 [ext_resource type="Texture2D" uid="uid://dlge66klncf3n" path="res://Assets/fnaf3assets/bg_fnaf3_start.png" id="3_yklac"]
+[ext_resource type="Texture2D" uid="uid://b46jt3gbax2rd" path="res://Assets/fnaf3assets/fnaf3_animatronics/phantom_bb.png" id="4_p12q0"]
+[ext_resource type="Texture2D" uid="uid://cv3y54l0gp2by" path="res://Assets/fnaf3assets/fnaf3_animatronics/phantom_chica.png" id="5_ou4rt"]
+[ext_resource type="Texture2D" uid="uid://ojauvb4l3v5o" path="res://Assets/fnaf3assets/fnaf3_animatronics/phantom_foxy.png" id="6_gfcgx"]
+[ext_resource type="Texture2D" uid="uid://cfd561kwgcu5q" path="res://Assets/fnaf3assets/fnaf3_animatronics/phantom_freddy.png" id="7_xx8mo"]
+[ext_resource type="Texture2D" uid="uid://cvl4eeq787tb1" path="res://Assets/fnaf3assets/fnaf3_animatronics/phantom_mangle.png" id="8_juhsc"]
+[ext_resource type="Texture2D" uid="uid://c7rpqcitydpxo" path="res://Assets/fnaf3assets/fnaf3_animatronics/phantom_puppet.png" id="9_rer5d"]
+[ext_resource type="Texture2D" uid="uid://cex8bol0w864c" path="res://Assets/fnaf3assets/fnaf3_animatronics/springtrap.png" id="10_ogvsf"]
 
 [resource]
 script = ExtResource("1_l5n8r")
 level_name = "FNaF 3"
-bg_color = Color(0, 0.19091171, 0.17707592, 1)
 bg_start_texture = ExtResource("3_yklac")
 bg_middle_texture = ExtResource("2_ebdax")
 bg_end_texture = ExtResource("1_82ous")
+enemy_textures = Array[Texture2D]([ExtResource("4_p12q0"), ExtResource("5_ou4rt"), ExtResource("6_gfcgx"), ExtResource("7_xx8mo"), ExtResource("8_juhsc"), ExtResource("9_rer5d"), ExtResource("10_ogvsf")])
 metadata/_custom_type_script = "uid://dg68mh8kowoo3"

@@ -4,6 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://blwitk4q8u0xp" path="res://Assets/fnaf5assets/bg_fnaf5_end.png" id="1_wpnjo"]
 [ext_resource type="Texture2D" uid="uid://ch7ralpcd6ap2" path="res://Assets/fnaf5assets/bg_fnaf5_middle.png" id="2_lblpb"]
 [ext_resource type="Texture2D" uid="uid://bojtbx0cnbu8j" path="res://Assets/fnaf5assets/bg_fnaf5_start.png" id="3_8bcjf"]
+[ext_resource type="Texture2D" uid="uid://s6eb4wko05g7" path="res://Assets/fnaf5assets/fnaf5_animatronics/ballora.png" id="4_5iqvt"]
+[ext_resource type="Texture2D" uid="uid://bqc3bxlgbkryv" path="res://Assets/fnaf5assets/fnaf5_animatronics/bidibab.png" id="5_yeydr"]
+[ext_resource type="Texture2D" uid="uid://dh1l6h8atkyhm" path="res://Assets/fnaf5assets/fnaf5_animatronics/circus_baby.png" id="6_hxlms"]
+[ext_resource type="Texture2D" uid="uid://37dso2sxrjwn" path="res://Assets/fnaf5assets/fnaf5_animatronics/ennard.png" id="7_8m3cj"]
+[ext_resource type="Texture2D" uid="uid://c0nx3ry81ptst" path="res://Assets/fnaf5assets/fnaf5_animatronics/funtime_foxy.png" id="8_kwhbl"]
+[ext_resource type="Texture2D" uid="uid://c43uug0b2650y" path="res://Assets/fnaf5assets/fnaf5_animatronics/funtime_freddy.png" id="9_tjagg"]
 
 [resource]
 script = ExtResource("1_58dth")
@@ -11,4 +17,5 @@ level_name = "FNaF 5"
 bg_start_texture = ExtResource("3_8bcjf")
 bg_middle_texture = ExtResource("2_lblpb")
 bg_end_texture = ExtResource("1_wpnjo")
+enemy_textures = Array[Texture2D]([ExtResource("4_5iqvt"), ExtResource("5_yeydr"), ExtResource("6_hxlms"), ExtResource("7_8m3cj"), ExtResource("8_kwhbl"), ExtResource("9_tjagg")])
 metadata/_custom_type_script = "uid://dg68mh8kowoo3"

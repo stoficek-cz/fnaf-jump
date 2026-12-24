@@ -4,6 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://c37l64gudbqo" path="res://Assets/fnaf2assets/bg_fnaf2_end.png" id="1_wigtj"]
 [ext_resource type="Texture2D" uid="uid://b5xgbxw7qpc1n" path="res://Assets/fnaf2assets/bg_fnaf2_middle.png" id="2_rwkc5"]
 [ext_resource type="Texture2D" uid="uid://cjuckqkm8q5ty" path="res://Assets/fnaf2assets/bg_fnaf2_start.png" id="3_bw5fu"]
+[ext_resource type="Texture2D" uid="uid://cxydekqfjdaup" path="res://Assets/fnaf2assets/fnaf2_animatronics/balloon_boy.png" id="4_xn2o2"]
+[ext_resource type="Texture2D" uid="uid://jff5bfmmt2m5" path="res://Assets/fnaf2assets/fnaf2_animatronics/golden_freddy_2.png" id="5_834ex"]
+[ext_resource type="Texture2D" uid="uid://n0gs7q5ssp2c" path="res://Assets/fnaf2assets/fnaf2_animatronics/mangle.png" id="6_4ht3e"]
+[ext_resource type="Texture2D" uid="uid://clt7bp3skq8ik" path="res://Assets/fnaf2assets/fnaf2_animatronics/puppet.png" id="7_7ks6q"]
+[ext_resource type="Texture2D" uid="uid://821n366q50je" path="res://Assets/fnaf2assets/fnaf2_animatronics/toy_bonnie.png" id="8_4dwjf"]
+[ext_resource type="Texture2D" uid="uid://cf4f3di52xjpq" path="res://Assets/fnaf2assets/fnaf2_animatronics/toy_chica.png" id="9_2m5os"]
+[ext_resource type="Texture2D" uid="uid://7ynq0vt3cup1" path="res://Assets/fnaf2assets/fnaf2_animatronics/toy_freddy.png" id="10_bvq5k"]
+[ext_resource type="Texture2D" uid="uid://c6kkfho12kaui" path="res://Assets/fnaf2assets/fnaf2_animatronics/withered_bonnie.png" id="11_emdnk"]
+[ext_resource type="Texture2D" uid="uid://dw2srhvtqjt7p" path="res://Assets/fnaf2assets/fnaf2_animatronics/withered_chica.png" id="12_fcnu0"]
+[ext_resource type="Texture2D" uid="uid://beehp5vom85qv" path="res://Assets/fnaf2assets/fnaf2_animatronics/withered_foxy.png" id="13_2hla8"]
+[ext_resource type="Texture2D" uid="uid://coetw2mj3oxf6" path="res://Assets/fnaf2assets/fnaf2_animatronics/withered_freddy.png" id="14_olxdd"]
 
 [resource]
 script = ExtResource("1_lbelg")
@@ -15,5 +26,5 @@ color_normal = Color(2.8878452e-07, 0.41975725, 0.26993152, 1)
 color_moving = Color(0.58970004, 0.014770173, 1, 1)
 color_disappearing = Color(0.13591725, 0.08654047, 6.016344e-09, 1)
 color_breakable = Color(0.39559397, 0.37143853, 0.27766037, 1)
-enemy_colors = Array[Color]([Color(0, 1, 0, 1), Color(1, 0, 0, 1), Color(0, 0, 1, 1), Color(0, 1, 1, 1), Color(1, 0, 1, 1), Color(1, 1, 0, 1)])
+enemy_textures = Array[Texture2D]([ExtResource("4_xn2o2"), ExtResource("5_834ex"), ExtResource("6_4ht3e"), ExtResource("7_7ks6q"), ExtResource("8_4dwjf"), ExtResource("9_2m5os"), ExtResource("10_bvq5k"), ExtResource("11_emdnk"), ExtResource("12_fcnu0"), ExtResource("13_2hla8"), ExtResource("14_olxdd")])
 metadata/_custom_type_script = "uid://dg68mh8kowoo3"

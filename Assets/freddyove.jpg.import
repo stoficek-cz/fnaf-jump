@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2jc2jau7vmxr"
-path="res://.godot/imported/freddyove.jpg-4df2db86f617971fcd6d7a0e4404497d.ctex"
+path="res://.godot/imported/freddyove.jpg-769f08068079b5a5f71e1694e4793d53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/special/freddyove.jpg"
-dest_files=["res://.godot/imported/freddyove.jpg-4df2db86f617971fcd6d7a0e4404497d.ctex"]
+source_file="res://Assets/freddyove.jpg"
+dest_files=["res://.godot/imported/freddyove.jpg-769f08068079b5a5f71e1694e4793d53.ctex"]
 
 [params]
 
